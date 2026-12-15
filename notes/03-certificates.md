@@ -53,12 +53,12 @@ root, and every device has to be on the list of who is allowed to join.**
 ## The root chain
 
 - **Cisco PKI:** the Cisco root certificate is bundled into the software on newer
-  releases. On IOS XE from 17.2.2 onwards, and on vEdge from 18.4.6, 19.2.4, 20.1.2 and
-  20.3.2 onwards. On anything older it has to be loaded by hand, or delivered by Plug and
-  Play.
+ releases. On IOS XE from 17.2.2 onwards, and on vEdge from 18.4.6, 19.2.4, 20.1.2 and
+ 20.3.2 onwards. On anything older it has to be loaded by hand, or delivered by Plug and
+ Play.
 - **Enterprise CA:** I upload the full root chain to Manager once, and Manager distributes
-  it to the Validator and the Controller automatically. Cisco notes that any later change
-  or deletion of the root chain is propagated the same way.
+ it to the Validator and the Controller automatically. Cisco notes that any later change
+ or deletion of the root chain is propagated the same way.
 
 The catch with Cisco PKI is worth writing down: if the control components use Cisco PKI
 certificates and the edge does not have the Cisco root certificate, authentication fails
@@ -77,7 +77,7 @@ chain and a signed certificate, and Manager installs it.
 | --- | --- | --- | --- |
 | 1. Automated Cisco PKI (recommended) | Manager generates a CSR per component and submits it to Cisco PKI; the signed certificate is fetched and installed with no manual step | Smart Account credentials, DNS and TCP 443 to Cisco, Manager 19.1 or later | The simplest path, and the one Cisco recommends |
 | 2. Manual Cisco PKI | I generate CSRs in Manager, submit each one at the PnP Connect portal, download the signed certificate, upload it back | A CCO account with access to the Smart Account | For a Manager with no internet access |
-| 3. Enterprise CA | Upload the enterprise root chain first, generate a CSR per component, sign each at my own CA, upload the certificates back; Manager installs each on the right component | My own CA | SCEP enrolment is **not** supported for control components, so it is manual |
+| 3. Enterprise CA | Upload the enterprise root chain first, generate a CSR per component, sign each at my own CA, upload the certificates back; Manager installs each on the right component | My own CA | SCEP enrollment is **not** supported for control components, so it is manual |
 
 ```mermaid
 flowchart LR
@@ -132,14 +132,14 @@ flowchart TB
 ```
 
 - **Authorized control component list.** Built from the certificate serial numbers of the
-  components I add in Manager, and distributed to the control components. The Validator is
-  the exception: it is *not* checked against this list, because it is the first thing a
-  device talks to and it is reached by IP or DNS name from the configuration.
+ components I add in Manager, and distributed to the control components. The Validator is
+ the exception: it is *not* checked against this list, because it is the first thing a
+ device talks to and it is reached by IP or DNS name from the configuration.
 - **WAN Edge authorized serial number list.** A digitally signed list of the edge devices
-  allowed to join, retrieved from the Plug and Play Connect portal. It can be uploaded by
-  hand or synced by a CCO account with the right Smart Account and Virtual Account, and
-  Manager then distributes it to all control components. Since Manager 20.3.1 an unsigned
-  `.csv` serial list is also accepted, which avoids needing the PnP portal at all.
+ allowed to join, retrieved from the Plug and Play Connect portal. It can be uploaded by
+ hand or synced by a CCO account with the right Smart Account and Virtual Account, and
+ Manager then distributes it to all control components. Since Manager 20.3.1 an unsigned
+ `.csv` serial list is also accepted, which avoids needing the PnP portal at all.
 
 That second list is the piece I did not know about before this topic: buying the router is
 not enough, its serial has to be in a file that Manager knows about.
@@ -202,42 +202,28 @@ years and then one day it does not, because a certificate nobody was watching ex
 
 *(Cisco docs - Prescriptive Deployment Guide, opening note)*
 
-## What I still do not know
-
-- What a certificate renewal actually looks like end to end on a running fabric, and
-  whether the control connections drop while it happens. I have the renewal procedure but
-  have not read it closely yet.
-- How revocation works in practice: whether a CRL is fetched, pushed, or ignored for
-  control components.
-- Whether the 20.12 sandbox uses Cisco PKI or enterprise certificates, and whether I am
-  allowed to look at the certificate pages at all with the sandbox account. That decides
-  whether I can practise any of this week's topic or only read it.
-- Whether an edge with an enterprise certificate still needs to be in the authorized serial
-  number list, or whether that list is only for factory identities. The documents describe
-  both mechanisms but I have not seen them together.
-
 ## Sources
 
 Cisco, read 15 December 2026:
 
 - Cisco Catalyst SD-WAN Control Components Certificates and Authorized Serial Number File,
-  Prescriptive Deployment Guide - the three signing methods, the authorized lists, root
-  loading, renewal, the Symantec/DigiCert note:
-  https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-controller-cert-deploy-guide.html
+ Prescriptive Deployment Guide - the three signing methods, the authorized lists, root
+ loading, renewal, the Symantec/DigiCert note:
+ https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-controller-cert-deploy-guide.html
 - Cisco Catalyst SD-WAN Certificate Management Guide, "Use an enterprise certificate with
-  SD-WAN Control Components" - the Manager menu path and the CSR fields:
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/certificate-management/certificate-mgmt-guide/enterprise-cert/enterprise-cert-config-cc.html
+ SD-WAN Control Components" - the Manager menu path and the CSR fields:
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/certificate-management/certificate-mgmt-guide/enterprise-cert/enterprise-cert-config-cc.html
 - Catalyst SD-WAN Getting Started Guide, "Establish PKI trust, install root certificates,
-  and activate controller mutual authentication" - note that this page is an AI-written
-  summary by Cisco, so I used it as a map and took the facts from the two documents above:
-  https://www.cisco.com/c/en/us/customer-success/cisco-catalyst-sd-wan/getting-started-guide/establish-pki-trust--install-root-certificates--and-activate-con.html
+ and activate controller mutual authentication" - note that this page is an AI-written
+ summary by Cisco, so I used it as a map and took the facts from the two documents above:
+ https://www.cisco.com/c/en/us/customer-success/cisco-catalyst-sd-wan/getting-started-guide/establish-pki-trust--install-root-certificates--and-activate-con.html
 - Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, troubleshooting commands -
-  `show sdwan certificate` variants, the SUDI and one-time-token explanation:
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html
+ `show sdwan certificate` variants, the SUDI and one-time-token explanation:
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html
 - Support, "Troubleshoot Common SD-WAN Control and Data Plane Issues", document ID 222302 -
-  CRTVERFL and what to check first:
-  https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/222302-troubleshoot-common-sd-wan-control-and-d.html
+ CRTVERFL and what to check first:
+ https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/222302-troubleshoot-common-sd-wan-control-and-d.html
 - Support, "Install Manual Certificate for SD-WAN Controllers":
-  https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/220383-install-manual-certificate-for-sd-wan-co.html
+ https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/220383-install-manual-certificate-for-sd-wan-co.html
 - Support, "Enable SDWAN Controllers Certificate Renewal via Manual Method":
-  https://www.cisco.com/c/en/us/support/docs/wan/dpt/220426-sd-wan-controllers-certificate-renewal-v.html
+ https://www.cisco.com/c/en/us/support/docs/wan/dpt/220426-sd-wan-controllers-certificate-renewal-v.html
