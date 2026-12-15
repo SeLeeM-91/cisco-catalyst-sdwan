@@ -67,7 +67,7 @@ routing (deciding where traffic goes).
 ### SD-WAN Manager (was vManage)
 
 The central management system. Dashboards, provisioning, configuration templates,
-policy authoring, licence management, software upgrade. It talks to devices and
+policy authoring, license management, software upgrade. It talks to devices and
 Controllers over secure connections.
 
 What it does **not** do: it is not in the data path, and it is not the routing brain.
@@ -96,7 +96,7 @@ connection to the Validator.
 
 ### WAN Edge (cEdge / vEdge)
 
-The routers at branches, campuses, data centres and clouds. They build the IPsec
+The routers at branches, campuses, data centers and clouds. They build the IPsec
 tunnels, forward the traffic, run OSPF or BGP on the service side, and apply the policy
 they were given. This is where the real work happens.
 
@@ -132,15 +132,15 @@ Terminology page)*
 Four words that get mixed up:
 
 - **Underlay** - the real transports: internet, MPLS, broadband, LTE, cloud
-  connectivity. Whatever the provider sells me.
+ connectivity. Whatever the provider sells me.
 - **Overlay** - the tunnels I build on top of the underlay. In Catalyst SD-WAN these are
-  normally IPsec, with GRE also supported. The overlay hides which transport a packet
-  actually used.
+ normally IPsec, with GRE also supported. The overlay hides which transport a packet
+ actually used.
 - **Transport side** - the WAN-facing side of an edge router. It lives in **VPN 0**,
-  also called the transport VPN. Control connections and the tunnels themselves are
-  built from here.
+ also called the transport VPN. Control connections and the tunnels themselves are
+ built from here.
 - **Service side** - the LAN-facing side, where users and servers are. This uses VPNs
-  1 to 65527.
+ 1 to 65527.
 
 That VPN 0 / service VPN split is the thing I need to remember for troubleshooting:
 if a device cannot join the fabric, I am looking at VPN 0, not at a service VPN. If a
@@ -172,10 +172,10 @@ Manager, and receives policy and routes from the Controllers.
 Who connects to whom:
 
 - Manager and Controller each keep a **permanent** control connection to the Validator.
-  Every core (up to 8) on Manager and Controller makes its own connection.
+ Every core (up to 8) on Manager and Controller makes its own connection.
 - An edge makes a **transient** connection to the Validator, then drops it.
 - An edge keeps control connections to **every** Controller, and to Manager. It connects
-  to only one core of each Manager and Controller device.
+ to only one core of each Manager and Controller device.
 - Only one control connection exists between Controllers, and one between Managers.
 
 ```mermaid
@@ -216,11 +216,11 @@ Manager and Controller, but **Validator connections are always DTLS**.
 Two details that matter in the field:
 
 - **Port hopping.** The edge tries 12346, then 12366, 12386, 12406, 12426, then back to
-  12346. It is on by default on edges and off by default on controllers, and Cisco says
-  keep it off on controllers.
+ 12346. It is on by default on edges and off by default on controllers, and Cisco says
+ keep it off on controllers.
 - **Port offset.** If several edges sit behind the same NAT device and share a public
-  IP, they will collide on the same source port. Setting a different offset per edge
-  (0-19) makes the source ports different and deterministic. Default offset is 0.
+ IP, they will collide on the same source port. Setting a different offset per edge
+ (0-19) makes the source ports different and deterministic. Default offset is 0.
 
 *(Cisco docs - Design Guide, "Control Connections" and "Firewall Port Considerations";
 Onboarding Guide, "Ports used by Cisco vEdge Devices")*
@@ -231,17 +231,17 @@ OMP runs over the control connection between an edge and a Controller. It carrie
 kinds of information:
 
 1. **OMP routes** - the prefixes the edge learned locally from connected, static, BGP
-   and OSPF, with the attributes that go with them.
+ and OSPF, with the attributes that go with them.
 2. **TLOC routes** - where each transport endpoint is. A TLOC is identified by three
-   things: **system IP + color + encapsulation**. The system IP is a loopback-style
-   identity for the device, the color says which transport it is (`biz-internet`,
-   `public-internet`, `mpls`, `lte` and so on), and the encapsulation is normally IPsec.
+ things: **system IP + color + encapsulation**. The system IP is a loopback-style
+ identity for the device, the color says which transport it is (`biz-internet`,
+ `public-internet`, `mpls`, `lte` and so on), and the encapsulation is normally IPsec.
 3. **Service routes** - services reachable in the fabric, such as a firewall or a
-   service node.
+ service node.
 4. **Keys and policy** - each edge generates encryption keys per transport, sends them to
-   the Controllers, and the Controllers hand them to the right peers according to
-   policy. That is why there is no per-pair IKE negotiation between every edge in the
-   fabric.
+ the Controllers, and the Controllers hand them to the right peers according to
+ policy. That is why there is no per-pair IKE negotiation between every edge in the
+ fabric.
 
 ```mermaid
 flowchart LR
@@ -275,14 +275,14 @@ common first problem and the sequence tells me where to look.
 ### What has to exist before a device can join
 
 1. A **root CA chain** on the controllers and on the device. Cisco's own chain, or my
-   enterprise CA.
+ enterprise CA.
 2. An **authorized device list** (the serial number file) installed on the Validator and
-   on the Controllers. This is what lets them recognise a device as mine.
+ on the Controllers. This is what lets them recognize a device as mine.
 3. A matching **organization name** everywhere. It is inside the certificates, and it is
-   compared.
+ compared.
 4. On the device: an initial configuration with at least the **Validator's IP address or
-   DNS name**, its own system IP, site ID, organization name, and a transport interface
-   in VPN 0 that can reach the Validator.
+ DNS name**, its own system IP, site ID, organization name, and a transport interface
+ in VPN 0 that can reach the Validator.
 
 ### The sequence
 
@@ -312,31 +312,31 @@ sequenceDiagram
 In words:
 
 1. The device boots, applies its initial configuration, and opens an encrypted **DTLS
-   connection to the Validator** on UDP 12346. RSA secures the connection; each side
-   generated an RSA key pair at boot.
+ connection to the Validator** on UDP 12346. RSA secures the connection; each side
+ generated an RSA key pair at boot.
 2. Both sides authenticate **in parallel**.
-   - The device authenticates the Validator: it reads the organization name out of the
-     Validator's certificate and compares it with its own. If they differ, the
-     connection is torn down. It then checks the certificate signature against the root
-     CA chain. If that fails, the connection is torn down.
-   - The Validator authenticates the device: it sends a 256-bit random challenge. The
-     device answers with its serial number, chassis number, board ID certificate, and the
-     signed challenge. The Validator checks the serial and chassis against its authorized
-     device list, verifies the signature with the device's public key, and validates the
-     board ID certificate against the root CA.
+ - The device authenticates the Validator: it reads the organization name out of the
+ Validator's certificate and compares it with its own. If they differ, the
+ connection is torn down. It then checks the certificate signature against the root
+ CA chain. If that fails, the connection is torn down.
+ - The Validator authenticates the device: it sends a 256-bit random challenge. The
+ device answers with its serial number, chassis number, board ID certificate, and the
+ signed challenge. The Validator checks the serial and chassis against its authorized
+ device list, verifies the signature with the device's public key, and validates the
+ board ID certificate against the root CA.
 3. The Validator sends the device the **Controller IP addresses** (public, or NAT-mapped
-   private and public with ports) and the **authorized Controller serial numbers**. If
-   the device is behind NAT, it also asks it to start the session with the Controller.
+ private and public with ports) and the **authorized Controller serial numbers**. If
+ the device is behind NAT, it also asks it to start the session with the Controller.
 4. The Validator tells the **Controller** about the new device, and, if the device is
-   behind NAT, asks the Controller to start a session with it.
+ behind NAT, asks the Controller to start a session with it.
 5. The device **tears down** the connection to the Validator. From here on the Validator
-   is out of the picture.
+ is out of the picture.
 6. The device builds **control connections to Manager and to the Controllers**. It
-   receives its full configuration from Manager, and its policy and routes from the
-   Controllers over OMP.
+ receives its full configuration from Manager, and its policy and routes from the
+ Controllers over OMP.
 7. With the routes, TLOCs and keys in hand, the device builds **IPsec tunnels** to the
-   other edges that policy says it may reach, and **BFD** starts measuring those tunnels
-   for loss, latency and jitter.
+ other edges that policy says it may reach, and **BFD** starts measuring those tunnels
+ for loss, latency and jitter.
 
 The one-liner: **Validator authenticates and redirects, Manager configures, Controller
 routes, edges forward.**
@@ -368,49 +368,32 @@ tunnel comes up one way and not the other.
 *(Cisco docs - IOS XE Catalyst SD-WAN Qualified Command Reference, "Troubleshooting
 Commands")*
 
-## 8. What I still do not know
-
-Being honest about the gaps, because these are the questions I will take to the sandbox:
-
-- How many control connections I should actually see on a two-transport edge in a
-  two-Controller fabric. My count above is my reading of the documents, not something I
-  have counted.
-- What the exact error looks like on the device when the organization name does not
-  match, and where that error shows up - control connection state, a syslog line, or
-  only in Manager's events.
-- Whether I can see control connections at all in the DevNet Always-On sandbox, since
-  access there is to Manager only and not to the routers.
-- What happens to existing tunnels when the Controller restarts, in practice. The
-  documents say policy and routes come from the Controller and the data path does not
-  depend on it, but I want to see how long OMP takes to come back and whether anything
-  drops.
-
 ## Sources
 
 All from Cisco's official documentation, read 14 December 2026:
 
 - Cisco Catalyst SD-WAN Solution Overview - components, planes, underlay and overlay,
-  transport and service side, OMP, security, deployment options:
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/solution/cisco-catalyst-sd-wan-solution-overview/solution.html
+ transport and service side, OMP, security, deployment options:
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/solution/cisco-catalyst-sd-wan-solution-overview/solution.html
 - Cisco Catalyst SD-WAN Terminology - fabric, TLOC, control components, OMP terms:
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/terminology/sdwan-terminology.html
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/terminology/sdwan-terminology.html
 - Catalyst SD-WAN Onboarding Guide, Release 26.x and Later - automated bring-up and
-  Validator-to-edge authentication:
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/automated-bring-up/automated-bring-up-sequence-intro.html
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/automated-bring-up/authentication-between-validator-and-wan-edge.html
+ Validator-to-edge authentication:
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/automated-bring-up/automated-bring-up-sequence-intro.html
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/automated-bring-up/authentication-between-validator-and-wan-edge.html
 - Ports used by Cisco vEdge devices:
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/ports-used-by-edge-devices.html
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/ports-used-by-edge-devices.html
 - Cisco Catalyst SD-WAN Design Guide - control connections, port hopping, port offsets,
-  firewall considerations:
-  https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html
+ firewall considerations:
+ https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html
 - Cisco IOS XE Catalyst SD-WAN Qualified Command Reference - troubleshooting commands:
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html
 - Catalyst SD-WAN Getting Started Guide - the four deployment phases:
-  https://www.cisco.com/c/en/us/customer-success/cisco-catalyst-sd-wan/getting-started-guide/index.html
+ https://www.cisco.com/c/en/us/customer-success/cisco-catalyst-sd-wan/getting-started-guide/index.html
 
-Where I plan to practise, when I get access:
+Where I plan to practice, when I get access:
 
 - Cisco DevNet sandbox, Catalyst SD-WAN Release 20.12 (reservable, gives router access
-  as well as Manager): https://developer.cisco.com/sandbox/detail/sd-wan-20-12-sandbox
+ as well as Manager): https://developer.cisco.com/sandbox/detail/sd-wan-20-12-sandbox
 - Cisco DevNet sandbox, SD-WAN Always-On (Manager access only):
-  https://developer.cisco.com/sandbox/detail/SD-WAN-Always-On
+ https://developer.cisco.com/sandbox/detail/SD-WAN-Always-On
