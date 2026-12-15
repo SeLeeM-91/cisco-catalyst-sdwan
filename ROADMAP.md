@@ -1,12 +1,11 @@
 # Roadmap
 
-One topic per day, in this order. Each topic is a single file in `notes/`, written from
-Cisco documentation first, then corrected from a sandbox or a lab when I get one. I tick
+Each topic is a single file in `notes/`, written from
+Cisco documentation first, then corrected from a sandbox or a lab. I tick
 a box only when the note is actually written, and I add its row to the README in the same
 commit.
 
-Starting point: I know nothing about SD-WAN beyond the general idea. Topic 1 starts from
-what SD-WAN is and why it exists; topic 2 is the architecture and the onboarding flow.
+Starting point: I know nothing about Cisco Catalyst SD-WAN beyond the general idea.
 
 ## Part 1 - What SD-WAN is, and the control plane
 
