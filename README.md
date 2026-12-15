@@ -1,12 +1,11 @@
 # Cisco Catalyst SD-WAN study notes
 
 My own study notes and lab work for Cisco Catalyst SD-WAN. I am learning this from
-zero, one topic a day, and I keep it here so I can see what I actually covered and
+zero, and I keep it here so I can see what I actually covered and
 when.
 
 This is not production configuration and it is not a course. It is what I understood
-after reading the official Cisco documentation, and later what I checked in a lab.
-Where a line here is wrong, the mistake is mine, not Cisco's.
+after reading the official Cisco documentation, Where a line here is wrong, the mistake is mine, not Cisco's.
 
 ## How I label where a fact came from
 
@@ -18,9 +17,6 @@ same and I do not want to mix them up:
 - **DevNet sandbox** - seen in a Cisco DevNet SD-WAN sandbox session.
 - **Own lab** - seen on equipment I run myself.
 
-Right now I have no lab hardware and no server. So most notes are **Cisco docs only**,
-and anything I have not seen on a running system is marked as unverified. I will
-update the labels as I get access.
 
 ## Repository layout
 
@@ -45,4 +41,4 @@ so this table is the index of what is actually written.
 | 2 | Architecture and the onboarding flow | The four components and what each one does not do, the planes, underlay and overlay, transport vs service side, control connections and ports, what OMP carries, and the step-by-step path from power-on to passing traffic | [notes/02-architecture-and-onboarding.md](notes/02-architecture-and-onboarding.md) |
 | 3 | Certificates | What certificates actually do (identity, not encryption), the root chain, the three ways control components get signed, the two authorized lists, where an edge's own certificate comes from, and the commands and errors to check first | [notes/03-certificates.md](notes/03-certificates.md) |
 
-Status: started December 2026, 3 of 35 topics written.
+Status: started 2026, 3 of 35 topics written.
