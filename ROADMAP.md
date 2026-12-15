@@ -12,7 +12,7 @@ what SD-WAN is and why it exists; topic 2 is the architecture and the onboarding
 
 - [x] 1. What SD-WAN is and why it appeared
 - [x] 2. Architecture and the onboarding flow
-- [ ] 3. Certificates: root CA chain, controller certificates, device certificates
+- [x] 3. Certificates: root CA chain, controller certificates, device certificates
 - [ ] 4. Control connections in detail: DTLS vs TLS, ports, port hopping, NAT offsets
 - [ ] 5. OMP: TLOC routes, OMP routes, service routes
 - [ ] 6. Identity on the fabric: system IP, site ID, organization name, domain ID, colors
