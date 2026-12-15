@@ -1,15 +1,13 @@
 # Topic 1: What SD-WAN is and why it appeared
 
 **Source for this note:** Cisco documentation and Cisco press material for the Cisco
-history; ONUG, MEF and press sources for the industry timeline. Where a date or fact is
-not from a Cisco page, it is marked. Nothing here has been checked on a running system.
+history; ONUG, MEF and press sources for the industry timeline.
 
-**Date written:** 14 December 2026
 
 ## The short version
 
 SD-WAN is a way of running a wide area network where the decision-making is taken out of
-the individual routers and centralised, and the traffic then runs over encrypted tunnels
+the individual routers and centralized, and the traffic then runs over encrypted tunnels
 built on whatever transport is available - internet, MPLS, LTE, anything.
 
 Cisco's own glossary defines it as "a software-defined WAN solution that separates
@@ -63,7 +61,7 @@ distributed.
 ### 4. Security and segmentation were bolted on per site
 
 Cisco's comparison makes the same point about security: in the legacy model, security
-policy is implemented at every node, or through centralised servers managing group keys,
+policy is implemented at every node, or through centralized servers managing group keys,
 and both are heavy to run.
 
 ## What SD-WAN actually changed, in technical terms
@@ -71,11 +69,11 @@ and both are heavy to run.
 | Problem | What SD-WAN does instead |
 | --- | --- |
 | Routing decisions on every router | A Controller holds the overlay routing information and tells the edges what to reach |
-| One carrier, one circuit type | Any transport can carry the overlay; each transport is a TLOC with a colour |
+| One carrier, one circuit type | Any transport can carry the overlay; each transport is a TLOC with a color |
 | Traffic follows the topology | Traffic follows policy: match application, steer it over the path that meets its SLA |
 | Months to turn up a site | Zero-touch onboarding: the device finds the Validator, authenticates, and pulls its configuration |
 | Policy on every box | Centralised policy authored once and distributed by the Controller |
-| Backhaul to head office | Local internet breakout from the branch, under policy |
+| Backhaul to head office | Local internet breakout [DIA] from the branch, under policy |
 
 The three mechanisms behind that table, which the next topics take apart one by one:
 
@@ -107,13 +105,13 @@ Dated markers for that evolution, from industry sources rather than Cisco:
 - **July 2019:** MEF published MEF 70, the first standard definition of an SD-WAN
   *service* - "an application-aware, policy-driven connectivity service ... that
   optimizes transport of IP packets over multiple underlay networks". Note that MEF
-  standardised the behaviour of the service, not the vendor implementation *(MEF 70,
+  standardized the behaviour of the service, not the vendor implementation *(MEF 70,
   July 2019 - not a Cisco source)*.
 
 What that tells me: by the time standards bodies were writing definitions, the market had
 already agreed on what the behaviour should be, and vendors were free to implement it
 differently. That is exactly why Cisco's implementation has its own vocabulary - TLOC,
-OMP, colours, templates - and why learning the Cisco names matters more than learning the
+OMP, colors, templates - and why learning the Cisco names matters more than learning the
 generic word.
 
 ## How Cisco got here: from Viptela to Catalyst SD-WAN
@@ -223,16 +221,6 @@ Two practical notes I have already run into while reading:
   during a phased rollout of the new names in the interface.
 - Job adverts and engineers still say vManage, vSmart and vBond. So I am learning both
   sets of names, and I use the old ones when the output on screen uses them.
-
-## What I still do not know
-
-- Where exactly the "Catalyst SD-WAN" rebrand was first announced as a marketing change,
-  as opposed to the release-note wording I quoted. I have the release note, not the
-  announcement.
-- Whether any vEdge hardware is still supported today, and until when. I have not read
-  the end-of-life notices, so I am not claiming anything about it.
-- The precise first shipping date of IOS XE SD-WAN 16.9. Cisco's support pages and blogs
-  point at July 2018; I have not found one page that states a single date.
 
 ## Sources
 
