@@ -3,7 +3,6 @@
 **Source for this note:** Cisco documentation and Cisco press material for the Cisco
 history; ONUG, MEF and press sources for the industry timeline.
 
-
 ## The short version
 
 SD-WAN is a way of running a wide area network where the decision-making is taken out of
@@ -27,12 +26,12 @@ one carrier, and head office had the internet connection. Cisco lists the proble
 that design plainly *(Cisco docs - Solution Overview, "Legacy Network Design")*:
 
 - **Lengthy installation.** A new circuit depends on the carrier, and can take months.
-  That delays opening the branch itself.
+ That delays opening the branch itself.
 - **Routing complexity.** The control plane is distributed: every router in the path is
-  configured with its own routing and security rules. There is no separation between
-  control and data, and no separation between the transport side and the service side.
+ configured with its own routing and security rules. There is no separation between
+ control and data, and no separation between the transport side and the service side.
 - **Maintenance complexity.** Remote site management, change control and maintenance are
-  logistical projects.
+ logistical projects.
 
 ### 2. Every packet went to head office first
 
@@ -44,11 +43,11 @@ launch, August 2018)*.
 
 Two things made that backhauling hurt:
 
-- Applications moved out of the data centre into SaaS and public cloud, so the traffic
-  that had to go to head office was now the majority of the traffic, not the minority.
+- Applications moved out of the data center into SaaS and public cloud, so the traffic
+ that had to go to head office was now the majority of the traffic, not the minority.
 - Branches got cheap, fast internet. Sending traffic across an expensive MPLS circuit to
-  reach an application that is on the public internet is paying twice for the same
-  packet.
+ reach an application that is on the public internet is paying twice for the same
+ packet.
 
 ### 3. Policy was per device, so the network could not answer a business question
 
@@ -72,18 +71,18 @@ and both are heavy to run.
 | One carrier, one circuit type | Any transport can carry the overlay; each transport is a TLOC with a color |
 | Traffic follows the topology | Traffic follows policy: match application, steer it over the path that meets its SLA |
 | Months to turn up a site | Zero-touch onboarding: the device finds the Validator, authenticates, and pulls its configuration |
-| Policy on every box | Centralised policy authored once and distributed by the Controller |
+| Policy on every box | Centralized policy authored once and distributed by the Controller |
 | Backhaul to head office | Local internet breakout [DIA] from the branch, under policy |
 
 The three mechanisms behind that table, which the next topics take apart one by one:
 
 1. **An encrypted overlay.** Edges build IPsec tunnels to each other over whatever
-   underlay they have. The underlay stops being something the design depends on.
-2. **A centralised control plane.** Edges advertise their routes and transports to a
-   Controller over OMP; the Controller applies policy and sends back what each edge is
-   allowed to reach. The Controller is not in the data path.
+ underlay they have. The underlay stops being something the design depends on.
+2. **A centralized control plane.** Edges advertise their routes and transports to a
+ Controller over OMP; the Controller applies policy and sends back what each edge is
+ allowed to reach. The Controller is not in the data path.
 3. **Measurement, not assumption.** BFD runs inside the tunnels and measures loss,
-   latency and jitter, so path selection can be based on what the path is doing now.
+ latency and jitter, so path selection can be based on what the path is doing now.
 
 ## How the idea evolved
 
@@ -92,24 +91,24 @@ The word "SD-WAN" did not arrive with one product. The idea moved through four s
 ```mermaid
 flowchart LR
     A["Traditional WAN<br/>MPLS hub-and-spoke<br/>internet only at head office<br/>policy on every router"] --> B["Hybrid WAN<br/>MPLS plus internet<br/>two links, still per-device config<br/>backhauling still the default"]
-    B --> C["SD-WAN overlay<br/>control plane centralised<br/>any transport, encrypted tunnels<br/>application-aware path choice"]
+    B --> C["SD-WAN overlay<br/>control plane centralized<br/>any transport, encrypted tunnels<br/>application-aware path choice"]
     C --> D["Cloud-era SD-WAN<br/>local internet breakout<br/>cloud on-ramp to AWS/Azure/GCP<br/>converging with cloud security (SASE)"]
 ```
 
 Dated markers for that evolution, from industry sources rather than Cisco:
 
 - **May 2014:** the ONUG SD-WAN working group was formed, and its October 2014 white
-  paper set out the enterprise requirements - including the demand that a branch be able
-  to use public and private WANs in an active-active way *(ONUG SD-WAN Use Case white
-  paper, October 2014 - not a Cisco source)*.
+ paper set out the enterprise requirements - including the demand that a branch be able
+ to use public and private WANs in an active-active way *(ONUG SD-WAN Use Case white
+ paper, October 2014 - not a Cisco source)*.
 - **July 2019:** MEF published MEF 70, the first standard definition of an SD-WAN
-  *service* - "an application-aware, policy-driven connectivity service ... that
-  optimizes transport of IP packets over multiple underlay networks". Note that MEF
-  standardized the behaviour of the service, not the vendor implementation *(MEF 70,
-  July 2019 - not a Cisco source)*.
+ *service* - "an application-aware, policy-driven connectivity service ... that
+ optimizes transport of IP packets over multiple underlay networks". Note that MEF
+ standardized the behavior of the service, not the vendor implementation *(MEF 70,
+ July 2019 - not a Cisco source)*.
 
 What that tells me: by the time standards bodies were writing definitions, the market had
-already agreed on what the behaviour should be, and vendors were free to implement it
+already agreed on what the behavior should be, and vendors were free to implement it
 differently. That is exactly why Cisco's implementation has its own vocabulary - TLOC,
 OMP, colors, templates - and why learning the Cisco names matters more than learning the
 generic word.
@@ -185,10 +184,10 @@ Using Catalyst SD-WAN Manager")*.
 On 20 October 2020 Cisco announced the Catalyst 8000 edge platforms, positioned as the
 SD-WAN and cloud-edge replacement for the ISR and ASR line:
 
-- **Catalyst 8500** for data centre, colocation and aggregation sites.
+- **Catalyst 8500** for data center, colocation and aggregation sites.
 - **Catalyst 8300** for branch sites, modular.
-- **Catalyst 8000V** - the same functions as software, for cloud or virtualised
-  deployment. Cisco said at launch it was planned for availability in December 2020.
+- **Catalyst 8000V** - the same functions as software, for cloud or virtualized
+ deployment. Cisco said at launch it was planned for availability in December 2020.
 
 *(Cisco newsroom, "Cisco Accelerates Secure Cloud Adoption with Launch of New WAN Edge
 Platform", 20 October 2020)*
@@ -216,46 +215,46 @@ First)*:
 Two practical notes I have already run into while reading:
 
 - The old names did not disappear from the product. The CLI, the API paths, certificate
-  names and many alarm texts still use vManage, vSmart and vBond, even in current
-  releases. That is not me guessing: Cisco's release notes say inconsistencies remain
-  during a phased rollout of the new names in the interface.
+ names and many alarm texts still use vManage, vSmart and vBond, even in current
+ releases. That is not me guessing: Cisco's release notes say inconsistencies remain
+ during a phased rollout of the new names in the interface.
 - Job adverts and engineers still say vManage, vSmart and vBond. So I am learning both
-  sets of names, and I use the old ones when the output on screen uses them.
+ sets of names, and I use the old ones when the output on screen uses them.
 
 ## Sources
 
 Cisco:
 
 - Cisco Catalyst SD-WAN Terminology (definition of the solution):
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/terminology/sdwan-terminology.html
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/terminology/sdwan-terminology.html
 - Cisco Catalyst SD-WAN Solution Overview (legacy network problems, what SD-WAN replaces):
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/solution/cisco-catalyst-sd-wan-solution-overview/solution.html
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/solution/cisco-catalyst-sd-wan-solution-overview/solution.html
 - Cisco newsroom, "Cisco Completes Acquisition of Viptela", 1 August 2017:
-  https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2017/m08/cisco-completes-acquisition-of-viptela.html
+ https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2017/m08/cisco-completes-acquisition-of-viptela.html
 - Cisco blog, "Accelerating our vision with Viptela", 1 August 2017:
-  https://blogs.cisco.com/news/accelerating-our-vision
+ https://blogs.cisco.com/news/accelerating-our-vision
 - Cisco blog, "Revolutionizing WANs with Cisco IOS XE Software-Defined Architecture",
-  7 August 2018:
-  https://blogs.cisco.com/networking/revolutionizing-wans-with-cisco-ios-xe-software-defined-architecture
+ 7 August 2018:
+ https://blogs.cisco.com/networking/revolutionizing-wans-with-cisco-ios-xe-software-defined-architecture
 - Cisco release notes, IOS XE SD-WAN 16.9.x and SD-WAN 18.3.x:
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release/notes/xe-16-9-18-3/sd-wan-rel-notes-16-9-18-3.pdf
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release/notes/xe-16-9-18-3/sd-wan-rel-notes-16-9-18-3.pdf
 - Cisco newsroom, "Cisco Accelerates Secure Cloud Adoption with Launch of New WAN Edge
-  Platform" (Catalyst 8000), 20 October 2020:
-  https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2020/m10/cisco-debuts-wan-edge-solution-to-enable-secure-access-to-cloud-applications.html
+ Platform" (Catalyst 8000), 20 October 2020:
+ https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2020/m10/cisco-debuts-wan-edge-solution-to-enable-secure-access-to-cloud-applications.html
 - Cisco release notes, IOS XE Catalyst SD-WAN 17.9.x, Read Me First (the rebrand and the
-  component renames):
-  https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release/notes/xe-17-9/sd-wan-rel-notes-xe-17-9.html
+ component renames):
+ https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release/notes/xe-17-9/sd-wan-rel-notes-xe-17-9.html
 - Cisco Learning Network, "Managing Cisco IOS-XE Routers Using Catalyst SD-WAN Manager"
-  (autonomous mode vs controller mode):
-  https://learningnetwork.cisco.com/s/article/managing-cisco-ios-xe-routers-using-catalyst-sd-wan-manager
+ (autonomous mode vs controller mode):
+ https://learningnetwork.cisco.com/s/article/managing-cisco-ios-xe-routers-using-catalyst-sd-wan-manager
 
 Not Cisco:
 
 - ONUG, "Software-Defined WAN Use Case", SD-WAN Working Group white paper, October 2014:
-  https://onug.net/wp-content/uploads/2015/05/ONUG-SD-WAN-WG-Whitepaper_Final1.pdf
+ https://onug.net/wp-content/uploads/2015/05/ONUG-SD-WAN-WG-Whitepaper_Final1.pdf
 - MEF 70, "SD-WAN Service Attributes and Services", July 2019:
-  https://www.mplify.net/wp-content/uploads/2019/07/MEF-70.pdf
+ https://www.mplify.net/wp-content/uploads/2019/07/MEF-70.pdf
 - Sequoia Capital, "Viptela Milestone", 1 May 2017 (founding year and founders):
-  https://sequoiacap.com/article/cisco-acquires-viptela
+ https://sequoiacap.com/article/cisco-acquires-viptela
 - Fortune, "Cisco to Buy Networking Startup Viptela For Roughly $600 Million", 1 May 2017:
-  https://fortune.com/2017/05/01/cisco-viptela-startup-networking-deal/
+ https://fortune.com/2017/05/01/cisco-viptela-startup-networking-deal/
