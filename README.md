@@ -40,5 +40,6 @@ so this table is the index of what is actually written.
 | 1 | What SD-WAN is and why it appeared | The definition, the problems in a traditional MPLS WAN, backhauling to head office for SaaS, what SD-WAN actually changed, how the idea evolved, and Cisco's own path from Viptela to Catalyst SD-WAN | [notes/01-what-sdwan-is-and-why.md](notes/01-what-sdwan-is-and-why.md) |
 | 2 | Architecture and the onboarding flow | The four components and what each one does not do, the planes, underlay and overlay, transport vs service side, control connections and ports, what OMP carries, and the step-by-step path from power-on to passing traffic | [notes/02-architecture-and-onboarding.md](notes/02-architecture-and-onboarding.md) |
 | 3 | Certificates | What certificates actually do (identity, not encryption), the root chain, the three ways control components get signed, the two authorized lists, where an edge's own certificate comes from, and the commands and errors to check first | [notes/03-certificates.md](notes/03-certificates.md) |
+| 4 | Control connections in detail | DTLS or TLS and how to switch it, what each control connection actually carries, the ports and why there is more than one, port hopping and when to turn it off, port offset under NAT, how many connections an edge builds, and the timers | [notes/04-control-connections.md](notes/04-control-connections.md) |
 
-Status: started 2026, 3 of 35 topics written.
+Status: started 2026, 4 of 35 topics written.
