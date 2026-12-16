@@ -80,7 +80,36 @@ Only local conditions do it:
 Losing reachability upstream is not on that list. Neither is a firewall or a provider
 outage, as long as the local interface stays up.
 
-## The other direction: shutting the interface on the edge
+## The first case: shutting the interface at the far end
+
+![TLOC list with the biz-internet TLOC up and its BFD session down](images/tloc-list-bfd-down.jpg)
+
+*What to look at: the biz-internet row. TLOC state is up and BFD state is down on the same
+TLOC, while the mpls row above it is up in both columns. One column tests the box, the
+other tests the path.*
+
+The device list is where the confusion starts, because the columns sit next to each other
+and only one of them is an end to end test. In my case it read:
+
+| Column | Value | What it meant |
+| --- | --- | --- |
+| TLOC | 2/2 | both TLOCs on Edge1 were up at Edge1 |
+| BFD | 3/6 | three of six sessions had a peer answering |
+| Control connections | 2/2 | both control connections were up |
+
+![Manager device list showing Edge1 with Control 2/2, BFD 3/6 and TLOC 2/2](images/manager-device-list.jpg)
+
+*What to look at: the three counters on one row. TLOC 2/2 and Control 2/2 read as healthy,
+BFD 3/6 does not, and the amber health marker is the only hint on the row that something is
+wrong.*
+
+Two places in Manager describe the same thing less ambiguously. The Site BFD Connectivity
+dashlet calls a site with a TLOC or tunnel down "Partial WAN Connectivity", which is the
+phrase that matches what was actually happening. And the alarms separate the two ideas
+properly: a BFD TLOC Down alarm fires when all BFD sessions for a TLOC are down, while a
+Control TLOC Down alarm fires when all control connections for a TLOC are down.
+
+## The second case: shutting the interface on the edge
 
 The first case had the fault away from Edge1. This one puts it on Edge1: I shut
 GigabitEthernet1, the biz-internet interface, on Edge1 itself. Same missing path, and the
@@ -99,6 +128,15 @@ The TLOC table on Edge1 shows where the sessions went:
 *What to look at: the biz-internet row. TLOC state is down and the BFD state is not down,
 it is empty. There is no session left to report a state, because the interface under the
 tunnel is shut and the TLOC went with it. The mpls row above is up in both columns.*
+
+One number in the second screenshot is a trap. The biz-internet row still shows jitter 0.28,
+loss 19.03 and latency 0.86 with the TLOC down and the BFD cell empty. Those are not current
+measurements. BFD is what measures them, and there is no session left on that color to
+measure anything, so the row is showing what was recorded before the interface went down.
+It is not a diagnosis of this outage either: I shut the interface myself, and the row would
+look the same if the interface had failed on its own.
+
+## The two cases side by side
 
 That empty BFD cell is the whole difference between the two cases:
 
@@ -120,13 +158,6 @@ its biz-internet TLOC, so it built no sessions on that color and its own total f
 to 3. The other three sites dropped to 5/5 for the same reason: one remote TLOC left the
 fabric, so there was one less session to build. Nobody's up count fell. A total that
 shrinks across the fabric is a withdrawal, not a broken path.
-
-One number in the second screenshot is a trap. The biz-internet row still shows jitter 0.28,
-loss 19.03 and latency 0.86 with the TLOC down and the BFD cell empty. Those are not current
-measurements. BFD is what measures them, and there is no session left on that color to
-measure anything, so the row is showing what was recorded before the interface went down.
-It is not a diagnosis of this outage either: I shut the interface myself, and the row would
-look the same if the interface had failed on its own.
 
 ## Checking it in order
 
@@ -164,35 +195,6 @@ statistics corroborate it at the packet level.
 TLOC state is useful for the opposite question: is the local side configured and up. A
 down TLOC is a local fault and the fastest one to fix. An up TLOC says nothing about the
 path.
-
-## What it looks like in Manager
-
-![TLOC list with the biz-internet TLOC up and its BFD session down](images/tloc-list-bfd-down.jpg)
-
-*What to look at: the biz-internet row. TLOC state is up and BFD state is down on the same
-TLOC, while the mpls row above it is up in both columns. One column tests the box, the
-other tests the path.*
-
-The device list is where the confusion starts, because the columns sit next to each other
-and only one of them is an end to end test. In my case it read:
-
-| Column | Value | What it meant |
-| --- | --- | --- |
-| TLOC | 2/2 | both TLOCs on Edge1 were up at Edge1 |
-| BFD | 3/6 | three of six sessions had a peer answering |
-| Control connections | 2/2 | both control connections were up |
-
-![Manager device list showing Edge1 with Control 2/2, BFD 3/6 and TLOC 2/2](images/manager-device-list.jpg)
-
-*What to look at: the three counters on one row. TLOC 2/2 and Control 2/2 read as healthy,
-BFD 3/6 does not, and the amber health marker is the only hint on the row that something is
-wrong.*
-
-Two places in Manager describe the same thing less ambiguously. The Site BFD Connectivity
-dashlet calls a site with a TLOC or tunnel down "Partial WAN Connectivity", which is the
-phrase that matches what was actually happening. And the alarms separate the two ideas
-properly: a BFD TLOC Down alarm fires when all BFD sessions for a TLOC are down, while a
-Control TLOC Down alarm fires when all control connections for a TLOC are down.
 
 ## The consequence
 
