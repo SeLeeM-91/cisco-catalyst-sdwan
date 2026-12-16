@@ -123,15 +123,12 @@ trusting, which is the whole argument of the first troubleshooting note.
 
 Cisco, read 16 December 2026:
 
-- Cisco IP Addressing Configuration Guide, "Address Resolution Protocol" - the ARP timeout
+- [Cisco IP Addressing Configuration Guide, "Address Resolution Protocol" - the ARP timeout
  default of 14400 seconds, dynamic entries being kept for a period and then removed, the
  `show ip arp` output with its age column, and `clear arp-cache` removing all nonstatic
- entries:
- https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_arp/configuration/xe-16-11/arp-xe-16-11-book/arp-config-arp.html
-- Cisco Catalyst SD-WAN Network Monitoring Guide, Release 26.x and Later, "BFD protocol" -
+ entries](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_arp/configuration/xe-16-11/arp-xe-16-11-book/arp-config-arp.html)
+- [Cisco Catalyst SD-WAN Network Monitoring Guide, Release 26.x and Later, "BFD protocol" -
  BFD as the test that needs a peer to answer, the hello interval and multiplier, and the
- three session states:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network-monitoring/network-monitoring-guide/monitor-the-network/bfd-protocol-info.html
-- Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, Troubleshooting Commands -
- `show sdwan bfd sessions` and its columns, including uptime and transitions:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html
+ three session states](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network-monitoring/network-monitoring-guide/monitor-the-network/bfd-protocol-info.html)
+- [Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, Troubleshooting Commands -
+ `show sdwan bfd sessions` and its columns, including uptime and transitions](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html)

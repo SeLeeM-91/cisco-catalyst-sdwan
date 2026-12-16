@@ -231,41 +231,31 @@ path.
 
 Cisco, read 16 December 2026:
 
-- Cisco Catalyst SD-WAN Network Monitoring Guide, Release 26.x and Later, "BFD protocol" -
+- [Cisco Catalyst SD-WAN Network Monitoring Guide, Release 26.x and Later, "BFD protocol" -
  the hello interval and multiplier, the three session states and the peer response table,
- the FIB and RIB behavior when a session goes down:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network-monitoring/network-monitoring-guide/monitor-the-network/bfd-protocol-info.html
-- Same guide, "BFD Sessions" and "Determine the Status of Network Sites" - sessions-total
+ the FIB and RIB behavior when a session goes down](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network-monitoring/network-monitoring-guide/monitor-the-network/bfd-protocol-info.html)
+- [Same guide, "BFD Sessions" and "Determine the Status of Network Sites" - sessions-total
  against sessions-up, the 0/0 control connection case, the underlay issue case where the
- total stays and the up count falls, and the Site BFD Connectivity states:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-network.html
-- Cisco Catalyst SD-WAN Routing Configuration Guide, Release 26.x and Later, "BFD protocol
+ total stays and the up count falls, and the Site BFD Connectivity states](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-network.html)
+- [Cisco Catalyst SD-WAN Routing Configuration Guide, Release 26.x and Later, "BFD protocol
  for Cisco SD-WAN" - BFD running on the IPsec connection independently of the DTLS control
- tunnels, and the two BFD types:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/bfd/bi-directional-forwarding-detection-bfd-.html
-- Same guide, "Troubleshoot common BFD errors" - starting from `show sdwan control
- connections`, with the output sample I used for the field names:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/bfd/troubleshoot-common-bfd-errors.html
-- Cisco Catalyst SD-WAN Network Configuration Guide, Release 26.x and Later, "TLOC" - the
+ tunnels, and the two BFD types](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/bfd/bi-directional-forwarding-detection-bfd-.html)
+- [Same guide, "Troubleshoot common BFD errors" - starting from `show sdwan control
+ connections`, with the output sample I used for the field names](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/bfd/troubleshoot-common-bfd-errors.html)
+- [Cisco Catalyst SD-WAN Network Configuration Guide, Release 26.x and Later, "TLOC" - the
  system IP, color and encapsulation definition, the tunnel interface and the services it
- allows, and the restrict option:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide/sdwan-tloc/tloc.html
-- Same guide, "Verify TLOC extension" - the `show sdwan bfd sessions` columns: system IP,
+ allows, and the restrict option](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide/sdwan-tloc/tloc.html)
+- [Same guide, "Verify TLOC extension" - the `show sdwan bfd sessions` columns: system IP,
  site ID, state, source and remote TLOC color, source IP and port, encapsulation,
- multiplier, interval and uptime:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide/sdwan-tloc-extension/verify-tloc-extension.html
-- Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, Troubleshooting Commands -
+ multiplier, interval and uptime](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide/sdwan-tloc-extension/verify-tloc-extension.html)
+- [Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, Troubleshooting Commands -
  `show sdwan bfd sessions`, `show sdwan control connections` and `show sdwan tunnel
- statistics` with their descriptions:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html
-- Cisco IOS XE Catalyst SD-WAN Alarms Guide - "BFD TLOC Down", defined as all BFD sessions
+ statistics` with their descriptions](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html)
+- [Cisco IOS XE Catalyst SD-WAN Alarms Guide - "BFD TLOC Down", defined as all BFD sessions
  for a TLOC being down, and "Control TLOC Down", defined as all control connections for a
- TLOC being down:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/alarms-reference-guide/cisco-ios-xe-catalyst-sd-wan-alarms-guide/sd-wan-alarms-guide.html
-- Cisco Catalyst SD-WAN Troubleshooting Guide, "Troubleshoot BFD tunnel issues" - the
+ TLOC being down](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/alarms-reference-guide/cisco-ios-xe-catalyst-sd-wan-alarms-guide/sd-wan-alarms-guide.html)
+- [Cisco Catalyst SD-WAN Troubleshooting Guide, "Troubleshoot BFD tunnel issues" - the
  Tunnel Troubleshooting workflow from Manager 20.18.1, and the list of conditions it
- checks, from the local TLOC being created through to the BFD state:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/troubleshooting/guide/troubleshooting-guide/troubleshooting-tools-methods-wrapper/bfd-tunnel-troubleshooting.html
-- Cisco support document, "Troubleshoot Common SD-WAN Control and Data Plane Issues" - the
- control connection failure codes, including DISTLOC for a disabled TLOC:
- https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/222302-troubleshoot-common-sd-wan-control-and-d.html
+ checks, from the local TLOC being created through to the BFD state](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/troubleshooting/guide/troubleshooting-guide/troubleshooting-tools-methods-wrapper/bfd-tunnel-troubleshooting.html)
+- [Cisco support document, "Troubleshoot Common SD-WAN Control and Data Plane Issues" - the
+ control connection failure codes, including DISTLOC for a disabled TLOC](https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/222302-troubleshoot-common-sd-wan-control-and-d.html)
