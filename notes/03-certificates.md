@@ -1,10 +1,7 @@
 # Topic 3: Certificates
 
-**Source for this note:** Cisco documentation only. I have no lab and no sandbox session
-yet, so nothing here has been run. Anything I have not seen on a device is marked
-*(unverified)*.
+**Source for this note:** Cisco documentation only.
 
-**Date written:** 15 December 2026
 
 ## What a certificate is doing here
 
