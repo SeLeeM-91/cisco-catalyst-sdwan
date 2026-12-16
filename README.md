@@ -53,3 +53,4 @@ and what they showed, the cause, and the Cisco documentation that explains it.
 | # | Symptom | What it covers | Note |
 | --- | --- | --- | --- |
 | 1 | TLOC state up, BFD state down | Why the TLOC column stays up while the path is dead: local state against an end to end test, what does take a TLOC down, and the four commands to check in order | [troubleshooting/01-tloc-up-bfd-down.md](troubleshooting/01-tloc-up-bfd-down.md) |
+| 2 | Port offset and port hopping confused | Why a port of 12366 cannot be an offset, the scope difference between a per-device offset and a per-TLOC hop, where both show in the output, and the symmetric NAT case that needs both | [troubleshooting/02-port-offset-vs-port-hopping.md](troubleshooting/02-port-offset-vs-port-hopping.md) |
