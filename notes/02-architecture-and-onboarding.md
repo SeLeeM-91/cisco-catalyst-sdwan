@@ -10,7 +10,7 @@
 - Which protocol and port carries the control plane, and which carries the user traffic.
 - Where to look first when a device will not join.
 
-## 1. Three planes instead of one
+## 1. Four planes instead of one
 
 In a normal routed WAN every router holds its own routing and policy decisions, so the
 control plane is spread over every device. Cisco's own comparison says the legacy model
@@ -23,6 +23,7 @@ Catalyst SD-WAN splits it:
 | Plane | What it does | Where it lives |
 | --- | --- | --- |
 | Management | Templates, policies, software upgrades, monitoring | SD-WAN Manager |
+| Orchestration | Authenticates a device, then points it at the Manager and the Controllers | SD-WAN Validator |
 | Control | Learns routes from edges, applies policy, tells edges what to reach | SD-WAN Controller, using OMP |
 | Data | Carries the actual packets, encrypted, edge to edge | WAN Edge devices |
 
@@ -33,31 +34,44 @@ Controller, and a Controller failure does not stop existing tunnels from forward
 
 ```mermaid
 flowchart TB
-    subgraph MGMT["Management plane"]
-        M["SD-WAN Manager<br/>templates, policy authoring,<br/>upgrades, monitoring"]
-    end
-    subgraph CTRL["Control plane"]
-        C["SD-WAN Controller<br/>OMP, overlay routes,<br/>policy distribution"]
-        V["SD-WAN Validator<br/>authentication and<br/>redirection only"]
-    end
-    subgraph DATA["Data plane"]
-        E1["WAN Edge, site A"]
-        E2["WAN Edge, site B"]
-    end
-    M -->|"configuration, NETCONF over<br/>the control connection"| E1
-    M -->|"configuration"| E2
-    C <-->|"OMP routes, TLOCs,<br/>keys, policy"| E1
-    C <-->|"OMP routes, TLOCs,<br/>keys, policy"| E2
-    V -.->|"authenticate, then redirect"| E1
-    E1 <==>|"IPsec tunnel, user traffic<br/>BFD measures it"| E2
+ subgraph MGMT["Management plane"]
+ M["SD-WAN Manager: templates, policy authoring, upgrades, monitoring"]
+ end
+ subgraph ORCH["Orchestration plane"]
+ V["SD-WAN Validator: authentication and redirection only"]
+ end
+ subgraph CTRL["Control plane"]
+ C["SD-WAN Controller: OMP, overlay routes, policy distribution"]
+ end
+ subgraph DATA["Data plane"]
+ subgraph SA["Site A"]
+ A["WAN Edge A"]
+ end
+ subgraph SB["Site B"]
+ B["WAN Edge B"]
+ end
+ end
+ M -->|"configuration"| A
+ M -->|"configuration"| B
+ C <-->|"OMP routes, TLOCs, keys, policy"| A
+ C <-->|"OMP routes, TLOCs, keys, policy"| B
+ V -.->|"authenticate, then redirect"| A
+ V -.->|"authenticate, then redirect"| B
+ A <==>|"IPsec tunnel, user traffic; BFD measures it"| B
 ```
 
-Cisco also splits the control plane further in some diagrams, calling Manager's work the
-management plane and Validator's work the orchestration plane. That is only naming. What
-matters is that onboarding (getting a device into the fabric) is a separate job from
-routing (deciding where traffic goes).
+Cisco describes these as separate planes rather than one plane split up: the Validator
+makes up the orchestration plane, the Manager makes up the management plane, the
+Controllers make up the control plane, and the edges sit in the data plane. The Solution
+Overview takes the shorter view and talks about two planes, data and control, then notes
+that some discussions divide the control plane into a management plane and an
+orchestration plane. Either way the components sit where the table says. Putting the
+Validator in the control plane is the mistake to avoid, because onboarding is a different
+job from routing.
 
-*(Cisco docs - Solution Overview, "Network planes in Cisco Catalyst SD-WAN")*
+*(Cisco docs - Control Components Certificates and Authorized Serial Number File
+Prescriptive Deployment Guide, "Define: About the Solution"; Solution Overview, "Network
+planes in Cisco Catalyst SD-WAN")*
 
 ## 2. The four components
 
@@ -170,19 +184,28 @@ Who connects to whom:
 
 ```mermaid
 flowchart TB
-    VB["Validator<br/>UDP 12346"]
-    VM["Manager<br/>core 0-7"]
-    VS1["Controller 1"]
-    VS2["Controller 2"]
-    E["WAN Edge<br/>2 transports"]
-    VM -->|"permanent, per core"| VB
-    VS1 -->|"permanent, per core"| VB
-    VS2 -->|"permanent, per core"| VB
-    E -.->|"1. transient, authenticate"| VB
-    E -->|"2. control connection"| VM
-    E -->|"2. control connection"| VS1
-    E -->|"2. control connection"| VS2
-    VS1 ---|"one control connection"| VS2
+ VB["Validator: UDP 12346"]
+ VM["Manager: cores 0-7"]
+ VS1["Controller 1"]
+ VS2["Controller 2"]
+ subgraph SA["Site A"]
+ EA["WAN Edge A: 2 transports"]
+ end
+ subgraph SB["Site B"]
+ EB["WAN Edge B: 2 transports"]
+ end
+ VM -->|"permanent, per core"| VB
+ VS1 -->|"permanent, per core"| VB
+ VS2 -->|"permanent, per core"| VB
+ VS1 ---|"one control connection"| VS2
+ EA -.->|"1. transient, authenticate"| VB
+ EB -.->|"1. transient, authenticate"| VB
+ EA -->|"2. control connection"| VM
+ EB -->|"2. control connection"| VM
+ EA -->|"2. control connection"| VS1
+ EB -->|"2. control connection"| VS1
+ EA -->|"2. control connection"| VS2
+ EB -->|"2. control connection"| VS2
 ```
 
 So the count I should expect on an edge is roughly: number of TLOCs x (number of
