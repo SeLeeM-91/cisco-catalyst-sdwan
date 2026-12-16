@@ -35,18 +35,18 @@ Controller, and a Controller failure does not stop existing tunnels from forward
 ```mermaid
 flowchart LR
  subgraph MGMT["Management plane"]
- M["SD-WAN Manager: templates, policy authoring, upgrades, monitoring"]
+ M["Manager<br/>templates, policy authoring,<br/>upgrades, monitoring"]
  end
  subgraph ORCH["Orchestration plane"]
- V["SD-WAN Validator: authentication and redirection only"]
+ V["Validator<br/>authentication and redirection only"]
  end
  subgraph CTRL["Control plane"]
- C["SD-WAN Controller: OMP, overlay routes, policy distribution"]
+ C["Controller<br/>OMP, overlay routes,<br/>policy distribution"]
  end
  subgraph DATA["Data plane"]
- A["Site A: WAN Edge A"]
- B["Site B: WAN Edge B"]
- A <==>|"IPsec tunnel, user traffic; BFD measures it"| B
+ A["WAN Edge A<br/>Site A"]
+ B["WAN Edge B<br/>Site B"]
+ A <-.->|"IPsec tunnel, user traffic; BFD measures it"| B
  end
  M -->|"configuration"| A
  M -->|"configuration"| B
@@ -180,15 +180,15 @@ Who connects to whom:
 
 ```mermaid
 flowchart TB
- VB["Validator: UDP 12346"]
- VM["Manager: cores 0-7"]
+ VB["Validator<br/>UDP 12346"]
+ VM["Manager<br/>cores 0-7"]
  VS1["Controller 1"]
  VS2["Controller 2"]
  subgraph SA["Site A"]
- EA["WAN Edge A: 2 transports"]
+ EA["WAN Edge A<br/>2 transports"]
  end
  subgraph SB["Site B"]
- EB["WAN Edge B: 2 transports"]
+ EB["WAN Edge B<br/>2 transports"]
  end
  VM -->|"permanent, per core"| VB
  VS1 -->|"permanent, per core"| VB
