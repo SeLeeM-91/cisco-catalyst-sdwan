@@ -59,3 +59,12 @@ Starting point: I know nothing about Cisco Catalyst SD-WAN beyond the general id
 - [ ] 33. Python with the catalystwan SDK: read devices and templates
 - [ ] 34. Python: change a device variable and re-attach a template
 - [ ] 35. Ansible with cisco.catalystwan: inventory, facts, template attach
+
+## Troubleshooting notes
+
+Written from lab sessions rather than from the reading plan, so they are numbered on their
+own and indexed in the README.
+
+- [x] 1. TLOC state up, BFD state down
+- [x] 2. Port offset and port hopping are not the same thing
+- [x] 3. A complete ARP entry is not proof the path is up
