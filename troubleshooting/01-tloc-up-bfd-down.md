@@ -1,17 +1,14 @@
 # Troubleshooting 1: TLOC state up, BFD state down
 
-**Source for this note:** Cisco documentation, plus one session in the DevNet on-demand
-Catalyst SD-WAN 20.18 sandbox.
-
-
 ## The short version
 
-The Manager device list has three columns that look like they measure the same thing:
+I have one controller one validator one manager and total of 4 sites each have one edge router with 2 transport connections [MPLS, Internet], The Manager device list has three columns that look like they measure the same thing:
 TLOC status, BFD sessions, and control connections. They do not. Each one is built from a
 different test at a different end of the network, and they can disagree for a long time
 without any of them being wrong.
 
-The case I worked through: I shut the far-end interface on the INET transport router in
+The case I worked through: initially the status was showing TLOC 2/2, BFD 6/6,
+and control connections 3/3. I shut the far-end interface on the INET transport router in
 the path. Edge1's own GigabitEthernet1 never moved. Manager then showed TLOC 2/2, BFD 3/6,
 and control connections 2/2. Two columns said the site was healthy while the third said
 half its tunnels were gone, and the third one was the honest one.
@@ -29,23 +26,8 @@ path dies somewhere you cannot see from the edge.
 | BFD | a session over the IPsec tunnel that needs a reply from the remote TLOC | both ends of that tunnel |
 | Control connections | DTLS or TLS sessions to the Validator, Manager and Controllers | the local device and the controllers |
 
-```mermaid
-flowchart LR
-    E1["Edge1<br/>Gi1 up<br/>TLOC inet up"]
-    R1["Transport router A"]
-    P(("provider"))
-    R2["Transport router B<br/>far-end interface shut"]
-    E2["Edge2<br/>TLOC inet up"]
-    CTL["Manager, Controller,<br/>Validator"]
-    E1 --> R1 --> P --> R2 -.->|"path down"| E2
-    E1 -.->|"DTLS or TLS"| CTL
-```
 
-The control connections never cross the broken segment, which is why they stay up. The
-BFD sessions do, which is why they drop. The TLOC never tests anything, which is why it
-does not notice.
-
-## Why the TLOC stays up
+## Why the TLOC count stays the same
 
 A TLOC is the device's own connection to a transport. Cisco defines it as the combination
 of the system IP address, the color that names the transport, and the encapsulation type.
@@ -60,16 +42,10 @@ reach it.
 
 That is what happened here. The interface I shut was on the transport router, not on
 Edge1. Edge1's GigabitEthernet1 stayed up, so the tunnel interface stayed up, so the TLOC
-stayed up, so the device list showed 2/2 for a site that could not reach half its peers.
+stayed up, so the device list showed TLOC 2/2 for a site that could not reach half its peers.
 
-![TLOC detail for the biz-internet TLOC: status C, I, R with bfd-status up](images/tloc-detail-biz-internet-healthy.jpg)
 
-*What to look at: status C, I, R, bfd-status up, and loss-reason, lost-to-peer and
-lost-to-path-id all not set. These are attributes the TLOC carries about itself. Nothing in
-this block is a test of the far side, which is why a TLOC can read like this while the path
-to a peer is dead.*
-
-## Why BFD is the column that goes down
+## Why BFD count dropped to 3
 
 BFD is the opposite kind of test. It runs on the IPsec connection between two edges and
 its job is to detect failures between forwarding engines. A session comes up only when
@@ -91,7 +67,7 @@ the up count moved. That is the difference between 0/0 and 3/6: 0/0 means the de
 its control connection and knows about nothing, while a total that stays put with a
 falling up count means the device still knows the peers and cannot reach some of them.
 
-## What does take a TLOC down
+## What does take a TLOC down?
 
 Only local conditions do it:
 
