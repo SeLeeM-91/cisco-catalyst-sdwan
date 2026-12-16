@@ -62,6 +62,13 @@ That is what happened here. The interface I shut was on the transport router, no
 Edge1. Edge1's GigabitEthernet1 stayed up, so the tunnel interface stayed up, so the TLOC
 stayed up, so the device list showed 2/2 for a site that could not reach half its peers.
 
+![TLOC detail for the biz-internet TLOC: status C, I, R with bfd-status up](images/tloc-detail-biz-internet-healthy.jpg)
+
+*What to look at: status C, I, R, bfd-status up, and loss-reason, lost-to-peer and
+lost-to-path-id all not set. These are attributes the TLOC carries about itself. Nothing in
+this block is a test of the far side, which is why a TLOC can read like this while the path
+to a peer is dead.*
+
 ## Why BFD is the column that goes down
 
 BFD is the opposite kind of test. It runs on the IPsec connection between two edges and
@@ -118,6 +125,12 @@ output describes a device that has fallen out of the fabric and nothing else mea
 anything. Then BFD sessions, which is where the actual answer is. Then interfaces and
 tunnel statistics to place the fault on the local side or on the path.
 
+![show sdwan omp peer output with one Controller peer up and R/I/S 6/6/2](images/omp-peer.jpg)
+
+*What to look at: one peer, state up, and R/I/S 6/6/2, which is six routes received, six
+installed and two sent. The control plane is doing its job, so a BFD column that is short of
+its total is a path problem and not an OMP problem.*
+
 ## Which one to trust for transport health
 
 BFD. It is the only one of the three that is answered by the far end, and Cisco's own
@@ -130,6 +143,12 @@ path.
 
 ## What it looks like in Manager
 
+![TLOC list with the biz-internet TLOC up and its BFD session down](images/tloc-list-bfd-down.jpg)
+
+*What to look at: the biz-internet row. TLOC state is up and BFD state is down on the same
+TLOC, while the mpls row above it is up in both columns. One column tests the box, the
+other tests the path.*
+
 The device list is where the confusion starts, because the columns sit next to each other
 and only one of them is an end to end test. In my case it read:
 
@@ -138,6 +157,12 @@ and only one of them is an end to end test. In my case it read:
 | TLOC | 2/2 | both TLOCs on Edge1 were up at Edge1 |
 | BFD | 3/6 | three of six sessions had a peer answering |
 | Control connections | 2/2 | both control connections were up |
+
+![Manager device list showing Edge1 with Control 2/2, BFD 3/6 and TLOC 2/2](images/manager-device-list.jpg)
+
+*What to look at: the three counters on one row. TLOC 2/2 and Control 2/2 read as healthy,
+BFD 3/6 does not, and the amber health marker is the only hint on the row that something is
+wrong.*
 
 Two places in Manager describe the same thing less ambiguously. The Site BFD Connectivity
 dashlet calls a site with a TLOC or tunnel down "Partial WAN Connectivity", which is the

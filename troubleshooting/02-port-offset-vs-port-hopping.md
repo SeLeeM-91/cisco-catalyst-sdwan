@@ -100,6 +100,17 @@ set. Nothing was lossy and nothing was down at the edge. The port had simply mov
 along, and reading that as an offset would have sent me looking for a `port-offset` command
 that was never there.
 
+![TLOC detail for the mpls TLOC with public and private port 12346](images/tloc-detail-mpls-12346.jpg)
+
+*What to look at: public-port and private-port, both 12346, on the mpls TLOC. No offset and
+no hop: this is the base port on a device with the default port offset of 0.*
+
+![TLOC detail for the biz-internet TLOC on the same edge with port 12366](images/tloc-detail-biz-internet-12366.jpg)
+
+*What to look at: public-port and private-port, both 12366, on the biz-internet TLOC of the
+same device. Same box, one hop step up. An offset of 20 does not exist, so this cannot be an
+offset.*
+
 The reverse case is just as useful. Two different devices showing 12346 and 12347 are
 almost certainly offsets of 0 and 1, because a hop would have moved the second one to
 12366, not to 12347.
