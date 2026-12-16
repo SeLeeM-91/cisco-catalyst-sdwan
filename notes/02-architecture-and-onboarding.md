@@ -33,23 +33,28 @@ tunnel and send packets directly. So a site-to-site flow does not pass through t
 Controller, and a Controller failure does not stop existing tunnels from forwarding.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+---
 flowchart LR
  subgraph MGMT["Management plane"]
- M["Manager<br/>templates, policy authoring,<br/>upgrades, monitoring"]
+ M["SD-WAN Manager<br/>templates, policy authoring,<br/>upgrades, monitoring"]
  end
  subgraph ORCH["Orchestration plane"]
- V["Validator<br/>authentication and redirection only"]
+ V["SD-WAN Validator<br/>authentication and<br/>redirection only"]
  end
  subgraph CTRL["Control plane"]
- C["Controller<br/>OMP, overlay routes,<br/>policy distribution"]
+ C["SD-WAN Controller<br/>OMP, overlay routes<br/>policy distribution"]
  end
  subgraph DATA["Data plane"]
  A["WAN Edge A<br/>Site A"]
  B["WAN Edge B<br/>Site B"]
- A <-.->|"IPsec tunnel, user traffic; BFD measures it"| B
+ A <-->|"IPsec&nbsp;tunnel,&nbsp;user&nbsp;traffic;&nbsp;BFD&nbsp;measures&nbsp;it"| B
  end
- M -->|"configuration"| A
- M -->|"configuration"| B
+ M -->|"configuration, NETCONF over the control connection"| A
+ M -->|"configuration, NETCONF over the control connection"| B
  C <-->|"OMP routes, TLOCs, keys, policy"| A
  C <-->|"OMP routes, TLOCs, keys, policy"| B
  V -.->|"authenticate, then redirect"| A
