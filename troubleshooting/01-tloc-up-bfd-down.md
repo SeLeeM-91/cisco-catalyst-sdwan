@@ -109,6 +109,18 @@ phrase that matches what was actually happening. And the alarms separate the two
 properly: a BFD TLOC Down alarm fires when all BFD sessions for a TLOC are down, while a
 Control TLOC Down alarm fires when all control connections for a TLOC are down.
 
+The OMP route table shows the same thing from the other side. The prefix keeps its entries,
+and the path over the broken TLOC carries a status that says it cannot be used:
+
+![show sdwan omp routes with 192.168.1.0/24 over mpls as C, I, R and over biz-internet as Inv, U](images/omp-routes-biz-internet-invalid.jpg)
+
+*What to look at: 192.168.1.0/24 appears twice, once over mpls with status C, I, R and once
+over biz-internet with status Inv, U. The legend at the top of the output defines Inv as
+invalid and U as TLOC unresolved, so the prefix is still reachable over mpls while the
+biz-internet path is not usable. Both paths are still listed here, which is the far-end
+signature: the path over the far end went unusable but did not go away. The second case is
+the other way round, and its OMP table has the biz-internet path missing altogether.*
+
 ## The second case: shutting the interface on the edge
 
 The first case had the fault away from Edge1. This one puts it on Edge1: I shut
@@ -216,17 +228,6 @@ gets dropped if there is none.
 
 That is why I now read BFD first on this screen and treat the TLOC column as a check on the
 local configuration, not as a health check on the network.
-
-The OMP route table shows the same thing from the other side. The prefix keeps its entries,
-and the path over the broken TLOC carries a status that says it cannot be used:
-
-![show sdwan omp routes with 192.168.1.0/24 over mpls as C, I, R and over biz-internet as Inv, U](images/omp-routes-biz-internet-invalid.jpg)
-
-*What to look at: 192.168.1.0/24 appears twice, once over mpls with status C, I, R and once
-over biz-internet with status Inv, U. The legend at the top of the output defines Inv as
-invalid and U as TLOC unresolved, so the prefix is still reachable over mpls while the
-biz-internet path is not usable.*
-
 
 ## Sources
 
