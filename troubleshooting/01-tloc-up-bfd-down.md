@@ -136,6 +136,15 @@ measure anything, so the row is showing what was recorded before the interface w
 It is not a diagnosis of this outage either: I shut the interface myself, and the row would
 look the same if the interface had failed on its own.
 
+![show sdwan omp routes on Edge2 with 192.168.1.0/24 on mpls only and the other three prefixes on mpls and biz-internet](images/omp-routes-local-shut.jpg)
+
+*What to look at: this is Edge2's table, an edge I never touched, and 192.168.1.0/24 has a
+single path left, over mpls. The biz-internet path it had is gone from a table on a
+different device. The other three prefixes still show two paths each, one over mpls and one
+over biz-internet, because their TLOCs were not withdrawn. Withdrawing a TLOC takes its
+paths out of the OMP table, so every prefix that was riding it loses that color, on the
+other edges as well as its own.*
+
 ## The two cases side by side
 
 That empty BFD cell is the whole difference between the two cases:
