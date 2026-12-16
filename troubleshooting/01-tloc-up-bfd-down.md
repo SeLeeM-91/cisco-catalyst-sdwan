@@ -1,6 +1,7 @@
 # Troubleshooting 1: TLOC state up, BFD state down
 
-**Source for this note:** Cisco documentation, plus one sandbox session on 20.18.
+**Source for this note:** Cisco documentation, plus one session in the DevNet on-demand
+Catalyst SD-WAN 20.18 sandbox.
 
 
 ## The short version
