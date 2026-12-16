@@ -23,6 +23,7 @@ same and I do not want to mix them up:
 | Path | What goes in it |
 | --- | --- |
 | `notes/` | One file per topic: how a piece works, what I checked, and the Cisco documentation I read for it. |
+| `troubleshooting/` | One file per real problem: the symptom, what each command showed, the cause, and the Cisco pages behind it. |
 | `configs/` | CLI configuration with comments, once I have a lab to run it on. |
 | `automation/` | Python and Ansible against SD-WAN Manager, starting read-only. |
 | `diagrams/` | PNG diagrams for anything Mermaid cannot draw well. Most diagrams live inline in the notes as Mermaid, so they stay editable as text. |
@@ -43,3 +44,12 @@ so this table is the index of what is actually written.
 | 4 | Control connections in detail | DTLS or TLS and how to switch it, what each control connection actually carries, the ports and why there is more than one, port hopping and when to turn it off, port offset under NAT, how many connections an edge builds, and the timers | [notes/04-control-connections.md](notes/04-control-connections.md) |
 
 Status: started 2026, 4 of 35 topics written.
+
+## Troubleshooting
+
+Problems I actually hit, written up the same way as the notes: the symptom, the commands
+and what they showed, the cause, and the Cisco documentation that explains it.
+
+| # | Symptom | What it covers | Note |
+| --- | --- | --- | --- |
+| 1 | TLOC state up, BFD state down | Why the TLOC column stays up while the path is dead: local state against an end to end test, what does take a TLOC down, and the four commands to check in order | [troubleshooting/01-tloc-up-bfd-down.md](troubleshooting/01-tloc-up-bfd-down.md) |
