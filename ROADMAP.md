@@ -12,7 +12,7 @@ Starting point: I know nothing about Cisco Catalyst SD-WAN beyond the general id
 - [x] 1. What SD-WAN is and why it appeared
 - [x] 2. Architecture and the onboarding flow
 - [x] 3. Certificates: root CA chain, controller certificates, device certificates
-- [ ] 4. Control connections in detail: DTLS vs TLS, ports, port hopping, NAT offsets
+- [x] 4. Control connections in detail: DTLS vs TLS, ports, port hopping, NAT offsets
 - [ ] 5. OMP: TLOC routes, OMP routes, service routes
 - [ ] 6. Identity on the fabric: system IP, site ID, organization name, domain ID, colors
 - [ ] 7. VPNs and segmentation: VPN 0 as transport, service VPNs, VRF
