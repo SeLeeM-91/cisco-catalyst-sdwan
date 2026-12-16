@@ -103,6 +103,16 @@ and only one of them is an end to end test. In my case it read:
 BFD 3/6 does not, and the amber health marker is the only hint on the row that something is
 wrong.*
 
+A device list that looks half healthy while the overlay is half dead is the expensive part
+of this. Somebody watching the TLOC column sees green and stops looking. Meanwhile, when a
+BFD session goes down, the route pointing over that IPsec tunnel is removed from the
+forwarding table but stays in the routing table. The route is still there to be looked at,
+the adjacency is not there to be used, and traffic takes whatever the next best path is or
+gets dropped if there is none.
+
+That is why I now read BFD first on this screen and treat the TLOC column as a check on the
+local configuration, not as a health check on the network.
+
 Two places in Manager describe the same thing less ambiguously. The Site BFD Connectivity
 dashlet calls a site with a TLOC or tunnel down "Partial WAN Connectivity", which is the
 phrase that matches what was actually happening. And the alarms separate the two ideas
@@ -216,18 +226,6 @@ statistics corroborate it at the packet level.
 TLOC state is useful for the opposite question: is the local side configured and up. A
 down TLOC is a local fault and the fastest one to fix. An up TLOC says nothing about the
 path.
-
-## The consequence
-
-A device list that looks half healthy while the overlay is half dead is the expensive part
-of this. Somebody watching the TLOC column sees green and stops looking. Meanwhile, when a
-BFD session goes down, the route pointing over that IPsec tunnel is removed from the
-forwarding table but stays in the routing table. The route is still there to be looked at,
-the adjacency is not there to be used, and traffic takes whatever the next best path is or
-gets dropped if there is none.
-
-That is why I now read BFD first on this screen and treat the TLOC column as a check on the
-local configuration, not as a health check on the network.
 
 ## Sources
 
