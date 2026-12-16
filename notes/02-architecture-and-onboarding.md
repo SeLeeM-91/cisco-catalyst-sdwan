@@ -193,7 +193,7 @@ flowchart TB
  VM -->|"permanent, per core"| VB
  VS1 -->|"permanent, per core"| VB
  VS2 -->|"permanent, per core"| VB
- VS1 ---|"one control connection"| VS2
+ VS1 ---|"one control connection between the two controllers"| VS2
  EA -.->|"1. transient, authenticate"| VB
  EB -.->|"1. transient, authenticate"| VB
  EA -->|"2. control connection"| VM
