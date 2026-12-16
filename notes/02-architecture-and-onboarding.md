@@ -33,7 +33,7 @@ tunnel and send packets directly. So a site-to-site flow does not pass through t
 Controller, and a Controller failure does not stop existing tunnels from forwarding.
 
 ```mermaid
-flowchart TB
+flowchart LR
  subgraph MGMT["Management plane"]
  M["SD-WAN Manager: templates, policy authoring, upgrades, monitoring"]
  end
@@ -44,12 +44,9 @@ flowchart TB
  C["SD-WAN Controller: OMP, overlay routes, policy distribution"]
  end
  subgraph DATA["Data plane"]
- subgraph SA["Site A"]
- A["WAN Edge A"]
- end
- subgraph SB["Site B"]
- B["WAN Edge B"]
- end
+ A["Site A: WAN Edge A"]
+ B["Site B: WAN Edge B"]
+ A <==>|"IPsec tunnel, user traffic; BFD measures it"| B
  end
  M -->|"configuration"| A
  M -->|"configuration"| B
@@ -57,7 +54,6 @@ flowchart TB
  C <-->|"OMP routes, TLOCs, keys, policy"| B
  V -.->|"authenticate, then redirect"| A
  V -.->|"authenticate, then redirect"| B
- A <==>|"IPsec tunnel, user traffic; BFD measures it"| B
 ```
 
 Cisco describes these as separate planes rather than one plane split up: the Validator
