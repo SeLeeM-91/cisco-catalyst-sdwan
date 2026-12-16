@@ -80,6 +80,54 @@ Only local conditions do it:
 Losing reachability upstream is not on that list. Neither is a firewall or a provider
 outage, as long as the local interface stays up.
 
+## The other direction: shutting the interface on the edge
+
+The first case had the fault away from Edge1. This one puts it on Edge1: I shut
+GigabitEthernet1, the biz-internet interface, on Edge1 itself. Same missing path, and the
+Manager columns move the other way.
+
+![Manager device list with Edge1 at Control 2/2, BFD 3/3 and TLOC 1/2 while the other sites stay green](images/manager-device-list-local-shut.jpg)
+
+*What to look at: the Edge1 row. TLOC reads 1/2 where it read 2/2 before, and BFD reads
+3/3 instead of 3/6. Control stays at 2/2 and is not 0/0, because those connections ride the
+mpls transport, which was never touched. The other sites are still green.*
+
+The TLOC table on Edge1 shows where the sessions went:
+
+![Edge1 TLOC table with mpls up in both columns and the biz-internet TLOC down with no BFD state](images/tloc-list-local-shut.jpg)
+
+*What to look at: the biz-internet row. TLOC state is down and the BFD state is not down,
+it is empty. There is no session left to report a state, because the interface under the
+tunnel is shut and the TLOC went with it. The mpls row above is up in both columns.*
+
+That empty BFD cell is the whole difference between the two cases:
+
+| | Far end shut | Local interface shut |
+| --- | --- | --- |
+| TLOC state | up, TLOC count 2/2 | down on the shut color, TLOC count 1/2 |
+| BFD state on the TLOC | session listed, state down | no state, the session is gone |
+| BFD count on the device row | 3/6, total unchanged | 3/3, total dropped with the sessions |
+| Control connections | 2/2, the mpls ones still up | 2/2, same reason |
+| What it says | the far side stopped answering | the local side lost the interface or the color |
+| Where to start | the path between the two edges | the local interface and its tunnel |
+
+Both end in the same loss of forwarding. The column that moves is what tells me which side
+to start on. A down BFD with the TLOC still up points away from the edge. A down TLOC
+points at the edge itself.
+
+The rule about BFD totals from earlier reads the same from the other end. Edge1 withdrew
+its biz-internet TLOC, so it built no sessions on that color and its own total fell from 6
+to 3. The other three sites dropped to 5/5 for the same reason: one remote TLOC left the
+fabric, so there was one less session to build. Nobody's up count fell. A total that
+shrinks across the fabric is a withdrawal, not a broken path.
+
+One number in the second screenshot is a trap. The biz-internet row still shows jitter 0.28,
+loss 19.03 and latency 0.86 with the TLOC down and the BFD cell empty. Those are not current
+measurements. BFD is what measures them, and there is no session left on that color to
+measure anything, so the row is showing what was recorded before the interface went down.
+It is not a diagnosis of this outage either: I shut the interface myself, and the row would
+look the same if the interface had failed on its own.
+
 ## Checking it in order
 
 | Command | What it tells me |
