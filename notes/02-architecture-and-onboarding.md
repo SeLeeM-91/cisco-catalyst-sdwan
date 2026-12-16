@@ -1,10 +1,7 @@
 # Topic 2: Architecture and the onboarding flow
 
-**Source for this note:** Cisco documentation only. I have no lab and no sandbox session
-yet, so nothing below has been checked on a running system. Anything I have not seen
-myself is marked *(unverified)*.
+**Source for this note:** Cisco documentation only.
 
-**Date written:** 14 December 2026
 
 ## What I want to be able to answer after this
 
@@ -119,13 +116,6 @@ flowchart LR
 | SD-WAN Validator | vBond | Orchestration | No | No, transient |
 | WAN Edge | vEdge / cEdge | Data | Yes | It is the edge |
 
-Cisco renamed all of these, and most engineers and most job ads still say vManage,
-vSmart and vBond. I will use both names depending on what the document I am reading
-uses, and I will say which one I mean when it matters. The history behind the names is in
-topic 1.
-
-*(Cisco docs - Solution Overview, "Components of the Catalyst SD-WAN fabric";
-Terminology page)*
 
 ## 3. Underlay, overlay, transport side, service side
 
@@ -197,8 +187,7 @@ flowchart TB
 
 So the count I should expect on an edge is roughly: number of TLOCs x (number of
 Controllers + 1 Manager). With two transports and two Controllers that is 6, plus
-whatever the Validator handshake briefly added. I have not verified this on a live
-device yet *(unverified)*.
+whatever the Validator handshake briefly added.
 
 ### Ports
 
@@ -230,12 +219,12 @@ Onboarding Guide, "Ports used by Cisco vEdge Devices")*
 OMP runs over the control connection between an edge and a Controller. It carries four
 kinds of information:
 
-1. **OMP routes** - the prefixes the edge learned locally from connected, static, BGP
+1. **OMP routes [vRoutes]** - the prefixes the edge learned locally from connected, static, BGP
  and OSPF, with the attributes that go with them.
 2. **TLOC routes** - where each transport endpoint is. A TLOC is identified by three
  things: **system IP + color + encapsulation**. The system IP is a loopback-style
  identity for the device, the color says which transport it is (`biz-internet`,
- `public-internet`, `mpls`, `lte` and so on), and the encapsulation is normally IPsec.
+ `public-internet`, `mpls`, `lte` and so on), and the encapsulation is normally IPsec or GRE.
 3. **Service routes** - services reachable in the fabric, such as a firewall or a
  service node.
 4. **Keys and policy** - each edge generates encryption keys per transport, sends them to
@@ -346,8 +335,7 @@ between Cisco SD-WAN Validator and a WAN edge device"; Solution Overview, "Data 
 
 ## 7. What I can check on a device
 
-These are the commands I expect to use first. I have read them in the command reference
-but **not run any of them** yet *(unverified)*.
+These are the commands I expect to use first.
 
 | Command | What I want from it |
 | --- | --- |
