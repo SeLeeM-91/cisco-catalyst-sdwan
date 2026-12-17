@@ -44,7 +44,7 @@ flowchart LR
     EDGE -->|"service routes"| SR
     TR -->|"redistributed"| PEER
     OR -->|"redistributed"| PEER
-    SR -.->|"kept in the table, not sent back"| RIB
+    SR -.->|"kept here"| KEEP["used for service steering"]
 ```
 
 ## TLOC routes
