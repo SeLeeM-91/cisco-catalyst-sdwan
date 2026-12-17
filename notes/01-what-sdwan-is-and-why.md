@@ -225,36 +225,23 @@ Two practical notes I have already run into while reading:
 
 Cisco:
 
-- Cisco Catalyst SD-WAN Terminology (definition of the solution):
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/terminology/sdwan-terminology.html
-- Cisco Catalyst SD-WAN Solution Overview (legacy network problems, what SD-WAN replaces):
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/solution/cisco-catalyst-sd-wan-solution-overview/solution.html
-- Cisco newsroom, "Cisco Completes Acquisition of Viptela", 1 August 2017:
- https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2017/m08/cisco-completes-acquisition-of-viptela.html
-- Cisco blog, "Accelerating our vision with Viptela", 1 August 2017:
- https://blogs.cisco.com/news/accelerating-our-vision
-- Cisco blog, "Revolutionizing WANs with Cisco IOS XE Software-Defined Architecture",
- 7 August 2018:
- https://blogs.cisco.com/networking/revolutionizing-wans-with-cisco-ios-xe-software-defined-architecture
-- Cisco release notes, IOS XE SD-WAN 16.9.x and SD-WAN 18.3.x:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release/notes/xe-16-9-18-3/sd-wan-rel-notes-16-9-18-3.pdf
-- Cisco newsroom, "Cisco Accelerates Secure Cloud Adoption with Launch of New WAN Edge
- Platform" (Catalyst 8000), 20 October 2020:
- https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2020/m10/cisco-debuts-wan-edge-solution-to-enable-secure-access-to-cloud-applications.html
-- Cisco release notes, IOS XE Catalyst SD-WAN 17.9.x, Read Me First (the rebrand and the
- component renames):
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release/notes/xe-17-9/sd-wan-rel-notes-xe-17-9.html
-- Cisco Learning Network, "Managing Cisco IOS-XE Routers Using Catalyst SD-WAN Manager"
- (autonomous mode vs controller mode):
- https://learningnetwork.cisco.com/s/article/managing-cisco-ios-xe-routers-using-catalyst-sd-wan-manager
+- [Cisco Catalyst SD-WAN Terminology (definition of the solution)](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/terminology/sdwan-terminology.html)
+- [Cisco Catalyst SD-WAN Solution Overview (legacy network problems, what SD-WAN replaces)](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/solution/cisco-catalyst-sd-wan-solution-overview/solution.html)
+- [Cisco newsroom, "Cisco Completes Acquisition of Viptela", 1 August 2017](https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2017/m08/cisco-completes-acquisition-of-viptela.html)
+- [Cisco blog, "Accelerating our vision with Viptela", 1 August 2017](https://blogs.cisco.com/news/accelerating-our-vision)
+- [Cisco blog, "Revolutionizing WANs with Cisco IOS XE Software-Defined Architecture",
+ 7 August 2018](https://blogs.cisco.com/networking/revolutionizing-wans-with-cisco-ios-xe-software-defined-architecture)
+- [Cisco release notes, IOS XE SD-WAN 16.9.x and SD-WAN 18.3.x](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release/notes/xe-16-9-18-3/sd-wan-rel-notes-16-9-18-3.pdf)
+- [Cisco newsroom, "Cisco Accelerates Secure Cloud Adoption with Launch of New WAN Edge
+ Platform" (Catalyst 8000), 20 October 2020](https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2020/m10/cisco-debuts-wan-edge-solution-to-enable-secure-access-to-cloud-applications.html)
+- [Cisco release notes, IOS XE Catalyst SD-WAN 17.9.x, Read Me First (the rebrand and the
+ component renames)](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release/notes/xe-17-9/sd-wan-rel-notes-xe-17-9.html)
+- [Cisco Learning Network, "Managing Cisco IOS-XE Routers Using Catalyst SD-WAN Manager"
+ (autonomous mode vs controller mode)](https://learningnetwork.cisco.com/s/article/managing-cisco-ios-xe-routers-using-catalyst-sd-wan-manager)
 
 Not Cisco:
 
-- ONUG, "Software-Defined WAN Use Case", SD-WAN Working Group white paper, October 2014:
- https://onug.net/wp-content/uploads/2015/05/ONUG-SD-WAN-WG-Whitepaper_Final1.pdf
-- MEF 70, "SD-WAN Service Attributes and Services", July 2019:
- https://www.mplify.net/wp-content/uploads/2019/07/MEF-70.pdf
-- Sequoia Capital, "Viptela Milestone", 1 May 2017 (founding year and founders):
- https://sequoiacap.com/article/cisco-acquires-viptela
-- Fortune, "Cisco to Buy Networking Startup Viptela For Roughly $600 Million", 1 May 2017:
- https://fortune.com/2017/05/01/cisco-viptela-startup-networking-deal/
+- [ONUG, "Software-Defined WAN Use Case", SD-WAN Working Group white paper, October 2014](https://onug.net/wp-content/uploads/2015/05/ONUG-SD-WAN-WG-Whitepaper_Final1.pdf)
+- [MEF 70, "SD-WAN Service Attributes and Services", July 2019](https://www.mplify.net/wp-content/uploads/2019/07/MEF-70.pdf)
+- [Sequoia Capital, "Viptela Milestone", 1 May 2017 (founding year and founders)](https://sequoiacap.com/article/cisco-acquires-viptela)
+- [Fortune, "Cisco to Buy Networking Startup Viptela For Roughly $600 Million", 1 May 2017](https://fortune.com/2017/05/01/cisco-viptela-startup-networking-deal/)

@@ -162,31 +162,23 @@ wrong one leaves the collision in place.
 
 Cisco, read 16 December 2026:
 
-- Cisco Catalyst SD-WAN Onboarding Guide, Release 26.x and Later, "Port hopping" - the five
+- [Cisco Catalyst SD-WAN Onboarding Guide, Release 26.x and Later, "Port hopping" - the five
  base ports, the wait times, who hops and who does not, `no port-hop`, the external
- triggers that still cause a hop, and the 17.9.x two minute behavior:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/port-hopping.html
-- Same guide, "Port offset" - multiple devices behind one NAT, the 0 to 19 range, the
- default of 0, and the RFC 7857 duplicate public endpoint problem:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/port-offset.html
-- Same guide, "Configure the port offset" - `system port-offset`, and the worked example
- where a device with offset 1 starts on 12347 and hops by 20 from there:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/configure-the-port-offset.html
-- Same guide, "Ports used by Cisco vEdge Devices" - the base port plus the four hop ports,
+ triggers that still cause a hop, and the 17.9.x two minute behavior](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/port-hopping.html)
+- [Same guide, "Port offset" - multiple devices behind one NAT, the 0 to 19 range, the
+ default of 0, and the RFC 7857 duplicate public endpoint problem](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/port-offset.html)
+- [Same guide, "Configure the port offset" - `system port-offset`, and the worked example
+ where a device with offset 1 starts on 12347 and hops by 20 from there](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/configure-the-port-offset.html)
+- [Same guide, "Ports used by Cisco vEdge Devices" - the base port plus the four hop ports,
  the note that the offset shifts all five, and the private and public port columns in
- `show control local-properties`:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/ports-used-by-edge-devices.html
-- Same guide, "Effects of port hopping" - control connections and BFD sessions restarting
- when a controller recovers:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/effects-of-port-hopping.html
-- Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, Troubleshooting Commands -
- `show sdwan omp tlocs` and `clear sdwan control port-index` with their descriptions:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html
-- Cisco support document, "Configure Static NAT for TLOC Extension for Interoperability with
+ `show control local-properties`](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/ports-used-by-edge-devices.html)
+- [Same guide, "Effects of port hopping" - control connections and BFD sessions restarting
+ when a controller recovers](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/effects-of-port-hopping.html)
+- [Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, Troubleshooting Commands -
+ `show sdwan omp tlocs` and `clear sdwan control port-index` with their descriptions](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html)
+- [Cisco support document, "Configure Static NAT for TLOC Extension for Interoperability with
  Symmetric NAT" - the symmetric NAT case, disabling port hopping, adding a port offset, and
- checking the base port afterwards:
- https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/222973-configure-static-nat-for-tloc-extension.html
-- Cisco support document, "Troubleshoot SD-WAN Hub Tunnels with Symmetric NAT" - a
+ checking the base port afterwards](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/222973-configure-static-nat-for-tloc-extension.html)
+- [Cisco support document, "Troubleshoot SD-WAN Hub Tunnels with Symmetric NAT" - a
  `show sdwan control local-properties` sample with the public and private port columns, and
- the NAT type letters:
- https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/226660-troubleshoot-sd-wan-hub-tunnels-with.html
+ the NAT type letters](https://www.cisco.com/c/en/us/support/docs/routers/xe-sd-wan-routers/226660-troubleshoot-sd-wan-hub-tunnels-with.html)

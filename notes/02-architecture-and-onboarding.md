@@ -384,28 +384,19 @@ Commands")*
 
 All from Cisco's official documentation, read 14 December 2026:
 
-- Cisco Catalyst SD-WAN Solution Overview - components, planes, underlay and overlay,
- transport and service side, OMP, security, deployment options:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/solution/cisco-catalyst-sd-wan-solution-overview/solution.html
-- Cisco Catalyst SD-WAN Terminology - fabric, TLOC, control components, OMP terms:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/terminology/sdwan-terminology.html
-- Catalyst SD-WAN Onboarding Guide, Release 26.x and Later - automated bring-up and
- Validator-to-edge authentication:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/automated-bring-up/automated-bring-up-sequence-intro.html
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/automated-bring-up/authentication-between-validator-and-wan-edge.html
-- Ports used by Cisco vEdge devices:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/ports-used-by-edge-devices.html
-- Cisco Catalyst SD-WAN Design Guide - control connections, port hopping, port offsets,
- firewall considerations:
- https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html
-- Cisco IOS XE Catalyst SD-WAN Qualified Command Reference - troubleshooting commands:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html
-- Catalyst SD-WAN Getting Started Guide - the four deployment phases:
- https://www.cisco.com/c/en/us/customer-success/cisco-catalyst-sd-wan/getting-started-guide/index.html
+- [Cisco Catalyst SD-WAN Solution Overview - components, planes, underlay and overlay,
+ transport and service side, OMP, security, deployment options](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/solution/cisco-catalyst-sd-wan-solution-overview/solution.html)
+- [Cisco Catalyst SD-WAN Terminology - fabric, TLOC, control components, OMP terms](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/terminology/sdwan-terminology.html)
+- [Catalyst SD-WAN Onboarding Guide, Release 26.x and Later - automated bring-up](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/automated-bring-up/automated-bring-up-sequence-intro.html) and
+ [Validator-to-edge authentication](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/automated-bring-up/authentication-between-validator-and-wan-edge.html)
+- [Ports used by Cisco vEdge devices](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/ports-used-by-edge-devices.html)
+- [Cisco Catalyst SD-WAN Design Guide - control connections, port hopping, port offsets,
+ firewall considerations](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html)
+- [Cisco IOS XE Catalyst SD-WAN Qualified Command Reference - troubleshooting commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html)
+- [Catalyst SD-WAN Getting Started Guide - the four deployment phases](https://www.cisco.com/c/en/us/customer-success/cisco-catalyst-sd-wan/getting-started-guide/index.html)
 
 Where I plan to practice, when I get access:
 
-- Cisco DevNet sandbox, Catalyst SD-WAN Release 20.12 (reservable, gives router access
- as well as Manager): https://developer.cisco.com/sandbox/detail/sd-wan-20-12-sandbox
-- Cisco DevNet sandbox, SD-WAN Always-On (Manager access only):
- https://developer.cisco.com/sandbox/detail/SD-WAN-Always-On
+- [Cisco DevNet sandbox, Catalyst SD-WAN Release 20.12 (reservable, gives router access
+ as well as Manager)](https://developer.cisco.com/sandbox/detail/sd-wan-20-12-sandbox)
+- [Cisco DevNet sandbox, SD-WAN Always-On (Manager access only)](https://developer.cisco.com/sandbox/detail/SD-WAN-Always-On)

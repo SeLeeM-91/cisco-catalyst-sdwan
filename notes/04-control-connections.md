@@ -297,33 +297,24 @@ Three patterns I would look for first:
 
 Cisco, read 16 December 2026:
 
-- Cisco Catalyst SD-WAN Design Guide - "Control Connections", "WAN Edge Control
+- [Cisco Catalyst SD-WAN Design Guide - "Control Connections", "WAN Edge Control
  Connections", "Control Connection Summary", "Firewall Port Considerations" with the DTLS,
- TLS and IPsec port table, and "Ports Behind NAT Overload Interfaces":
- https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html
-- Cisco Catalyst SD-WAN Security Configuration Guide, Release 26.x and Later, "Configure
+ TLS and IPsec port table, and "Ports Behind NAT Overload Interfaces"](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html)
+- [Cisco Catalyst SD-WAN Security Configuration Guide, Release 26.x and Later, "Configure
  Control Plane Security Parameters" - DTLS by default, the TLS command, TLS precedence, the
- Validator staying on DTLS, the TLS port:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/configure-security-param.html
-- Cisco Catalyst SD-WAN Onboarding Guide, Release 26.x and Later, "Port hopping" - the five
+ Validator staying on DTLS, the TLS port](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/configure-security-param.html)
+- [Cisco Catalyst SD-WAN Onboarding Guide, Release 26.x and Later, "Port hopping" - the five
  base ports, the wait times, who hops and who does not, `no port-hop`, the 17.9.x flapping
- behavior:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/port-hopping.html
-- Same guide, "Port offset" - the 0 to 19 range, the duplicate public endpoint problem and
- RFC 7857:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/port-offset.html
-- Same guide, "Configure the port offset" - the `system port-offset` command and the two
- worked examples:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/configure-the-port-offset.html
-- Same guide, "Effects of port hopping" - control connections and BFD restarting when a
- controller recovers:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/effects-of-port-hopping.html
-- Same guide, "Ports used by Cisco vEdge Devices" - the five base ports to open on a
- firewall, and the public port column:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/ports-used-by-edge-devices.html
-- Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, tunnel interface commands -
- `hello-interval`, `hello-tolerance`, `max-control-connections` and their defaults:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html
-- Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, system commands - `port-hop`
- and `port-offset`:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html
+ behavior](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/port-hopping.html)
+- [Same guide, "Port offset" - the 0 to 19 range, the duplicate public endpoint problem and
+ RFC 7857](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/port-offset.html)
+- [Same guide, "Configure the port offset" - the `system port-offset` command and the two
+ worked examples](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/configure-the-port-offset.html)
+- [Same guide, "Effects of port hopping" - control connections and BFD restarting when a
+ controller recovers](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/effects-of-port-hopping.html)
+- [Same guide, "Ports used by Cisco vEdge Devices" - the five base ports to open on a
+ firewall, and the public port column](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/onboarding/sdwan-onboarding-guide/firewall-ports-for-deployments/ports-used-by-edge-devices.html)
+- [Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, tunnel interface commands -
+ `hello-interval`, `hello-tolerance`, `max-control-connections` and their defaults](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-sdwan-tunnel-interface-cmds.html)
+- [Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, system commands - `port-hop`
+ and `port-offset`](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-system-commands.html)

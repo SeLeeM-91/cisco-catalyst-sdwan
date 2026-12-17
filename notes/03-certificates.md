@@ -203,24 +203,17 @@ years and then one day it does not, because a certificate nobody was watching ex
 
 Cisco, read 15 December 2026:
 
-- Cisco Catalyst SD-WAN Control Components Certificates and Authorized Serial Number File,
+- [Cisco Catalyst SD-WAN Control Components Certificates and Authorized Serial Number File,
  Prescriptive Deployment Guide - the three signing methods, the authorized lists, root
- loading, renewal, the Symantec/DigiCert note:
- https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-controller-cert-deploy-guide.html
-- Cisco Catalyst SD-WAN Certificate Management Guide, "Use an enterprise certificate with
- SD-WAN Control Components" - the Manager menu path and the CSR fields:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/certificate-management/certificate-mgmt-guide/enterprise-cert/enterprise-cert-config-cc.html
-- Catalyst SD-WAN Getting Started Guide, "Establish PKI trust, install root certificates,
+ loading, renewal, the Symantec/DigiCert note](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-controller-cert-deploy-guide.html)
+- [Cisco Catalyst SD-WAN Certificate Management Guide, "Use an enterprise certificate with
+ SD-WAN Control Components" - the Manager menu path and the CSR fields](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/certificate-management/certificate-mgmt-guide/enterprise-cert/enterprise-cert-config-cc.html)
+- [Catalyst SD-WAN Getting Started Guide, "Establish PKI trust, install root certificates,
  and activate controller mutual authentication" - note that this page is an AI-written
- summary by Cisco, so I used it as a map and took the facts from the two documents above:
- https://www.cisco.com/c/en/us/customer-success/cisco-catalyst-sd-wan/getting-started-guide/establish-pki-trust--install-root-certificates--and-activate-con.html
-- Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, troubleshooting commands -
- `show sdwan certificate` variants, the SUDI and one-time-token explanation:
- https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html
-- Support, "Troubleshoot Common SD-WAN Control and Data Plane Issues", document ID 222302 -
- CRTVERFL and what to check first:
- https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/222302-troubleshoot-common-sd-wan-control-and-d.html
-- Support, "Install Manual Certificate for SD-WAN Controllers":
- https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/220383-install-manual-certificate-for-sd-wan-co.html
-- Support, "Enable SDWAN Controllers Certificate Renewal via Manual Method":
- https://www.cisco.com/c/en/us/support/docs/wan/dpt/220426-sd-wan-controllers-certificate-renewal-v.html
+ summary by Cisco, so I used it as a map and took the facts from the two documents above](https://www.cisco.com/c/en/us/customer-success/cisco-catalyst-sd-wan/getting-started-guide/establish-pki-trust--install-root-certificates--and-activate-con.html)
+- [Cisco IOS XE Catalyst SD-WAN Qualified Command Reference, troubleshooting commands -
+ `show sdwan certificate` variants, the SUDI and one-time-token explanation](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html)
+- [Support, "Troubleshoot Common SD-WAN Control and Data Plane Issues", document ID 222302 -
+ CRTVERFL and what to check first](https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/222302-troubleshoot-common-sd-wan-control-and-d.html)
+- [Support, "Install Manual Certificate for SD-WAN Controllers"](https://www.cisco.com/c/en/us/support/docs/routers/sd-wan/220383-install-manual-certificate-for-sd-wan-co.html)
+- [Support, "Enable SDWAN Controllers Certificate Renewal via Manual Method"](https://www.cisco.com/c/en/us/support/docs/wan/dpt/220426-sd-wan-controllers-certificate-renewal-v.html)
