@@ -68,3 +68,4 @@ own and indexed in the README.
 - [x] 1. TLOC state up, BFD state down
 - [x] 2. Port offset and port hopping are not the same thing
 - [x] 3. A complete ARP entry is not proof the path is up
+- [x] 4. A color change moves the BFD count, allow-service does not
