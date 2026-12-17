@@ -13,7 +13,7 @@ Starting point: I know nothing about Cisco Catalyst SD-WAN beyond the general id
 - [x] 2. Architecture and the onboarding flow
 - [x] 3. Certificates: root CA chain, controller certificates, device certificates
 - [x] 4. Control connections in detail: DTLS vs TLS, ports, port hopping, NAT offsets
-- [ ] 5. OMP: TLOC routes, OMP routes, service routes
+- [x] 5. OMP: TLOC routes, OMP routes, service routes
 - [ ] 6. Identity on the fabric: system IP, site ID, organization name, domain ID, colors
 - [ ] 7. VPNs and segmentation: VPN 0 as transport, service VPNs, VRF
 - [ ] 8. Overlay topologies: hub-and-spoke, full mesh, partial mesh, regional hub
@@ -68,3 +68,4 @@ own and indexed in the README.
 - [x] 1. TLOC state up, BFD state down
 - [x] 2. Port offset and port hopping are not the same thing
 - [x] 3. A complete ARP entry is not proof the path is up
+- [x] 4. A color change moves the BFD count, allow-service does not
