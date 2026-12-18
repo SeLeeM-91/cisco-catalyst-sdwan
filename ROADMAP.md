@@ -14,7 +14,7 @@ Starting point: I know nothing about Cisco Catalyst SD-WAN beyond the general id
 - [x] 3. Certificates: root CA chain, controller certificates, device certificates
 - [x] 4. Control connections in detail: DTLS vs TLS, ports, port hopping, NAT offsets
 - [x] 5. OMP: TLOC routes, OMP routes, service routes
-- [ ] 6. Identity on the fabric: system IP, site ID, organization name, domain ID, colors
+- [x] 6. Identity on the fabric: system IP, site ID, organization name, domain ID, colors
 - [ ] 7. VPNs and segmentation: VPN 0 as transport, service VPNs, VRF
 - [ ] 8. Overlay topologies: hub-and-spoke, full mesh, partial mesh, regional hub
 
