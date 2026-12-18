@@ -32,34 +32,9 @@ tells the edges how to reach each other. After that, the two edges build their o
 tunnel and send packets directly. So a site-to-site flow does not pass through the
 Controller, and a Controller failure does not stop existing tunnels from forwarding.
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 400
----
-flowchart LR
- subgraph MGMT["Management plane"]
- M["SD-WAN Manager<br/>templates, policy authoring,<br/>upgrades, monitoring"]
- end
- subgraph ORCH["Orchestration plane"]
- V["SD-WAN Validator<br/>authentication and<br/>redirection only"]
- end
- subgraph CTRL["Control plane"]
- C["SD-WAN Controller<br/>OMP, overlay routes<br/>policy distribution"]
- end
- subgraph DATA["Data plane"]
- A["WAN Edge A<br/>Site A"]
- B["WAN Edge B<br/>Site B"]
- A <-->|"IPsec&nbsp;tunnel,&nbsp;user&nbsp;traffic;&nbsp;BFD&nbsp;measures&nbsp;it"| B
- end
- M -->|"configuration, NETCONF over the control connection"| A
- M -->|"configuration, NETCONF over the control connection"| B
- C <-->|"OMP routes, TLOCs, keys, policy"| A
- C <-->|"OMP routes, TLOCs, keys, policy"| B
- V -.->|"authenticate, then redirect"| A
- V -.->|"authenticate, then redirect"| B
-```
+![management, orchestration, control and data planes and the connections between them](../diagrams/02-four-planes.png)
+
+[Open the Excalidraw source](../diagrams/02-four-planes.excalidraw)
 
 Cisco describes these as separate planes rather than one plane split up: the Validator
 makes up the orchestration plane, the Manager makes up the management plane, the
@@ -112,17 +87,9 @@ The routers at branches, campuses, data centers and clouds. They build the IPsec
 tunnels, forward the traffic, run OSPF or BGP on the service side, and apply the policy
 they were given. This is where the real work happens.
 
-```mermaid
-flowchart LR
-    subgraph SITE["One branch site"]
-        direction TB
-        WAN["VPN 0, transport side<br/>transport interfaces, TLOCs,<br/>control connections, tunnels"]
-        EDGE["WAN Edge router"]
-        LAN["Service VPN<br/>LAN interfaces, OSPF or BGP,<br/>user traffic"]
-        LAN --- EDGE --- WAN
-    end
-    WAN -->|"underlay: internet, MPLS, LTE"| UP(("WAN"))
-```
+![one branch site: transport side, WAN Edge, service VPN and the WAN](../diagrams/02-branch-site.png)
+
+[Open the Excalidraw source](../diagrams/02-branch-site.excalidraw)
 
 | Component | Old name | Plane | In the data path? | Permanent peer of an edge? |
 | --- | --- | --- | --- | --- |
@@ -152,18 +119,9 @@ if a device cannot join the fabric, I am looking at VPN 0, not at a service VPN.
 user cannot reach a server at another site, I am looking at a service VPN, the OMP
 routes for that VPN, and the BFD sessions carrying it.
 
-```mermaid
-flowchart LR
-    subgraph EDGE["WAN Edge"]
-        T["VPN 0<br/>transport VPN<br/>TLOCs, control connections"]
-        S1["Service VPN 10<br/>users"]
-        S2["Service VPN 20<br/>servers"]
-    end
-    T --- INET(("Internet"))
-    T --- MPLS(("MPLS"))
-    S1 --- SW1["LAN switch, users"]
-    S2 --- SW2["LAN switch, servers"]
-```
+![VPN 0 with Internet and MPLS, and two service VPNs with their LAN switches](../diagrams/02-transport-and-service.png)
+
+[Open the Excalidraw source](../diagrams/02-transport-and-service.excalidraw)
 
 *(Cisco docs - Solution Overview, "Underlay and overlay networks" and "Transport side and
 service side")*
@@ -183,31 +141,9 @@ Who connects to whom:
  to only one core of each Manager and Controller device.
 - Only one control connection exists between Controllers, and one between Managers.
 
-```mermaid
-flowchart TB
- VB["Validator<br/>UDP 12346"]
- VM["Manager<br/>cores 0-7"]
- VS1["Controller 1"]
- VS2["Controller 2"]
- subgraph SA["Site A"]
- EA["WAN Edge A<br/>2 transports"]
- end
- subgraph SB["Site B"]
- EB["WAN Edge B<br/>2 transports"]
- end
- VM -->|"permanent, per core"| VB
- VS1 -->|"permanent, per core"| VB
- VS2 -->|"permanent, per core"| VB
- VS1 ---|"one control connection between the two controllers"| VS2
- EA -.->|"1. transient, authenticate"| VB
- EB -.->|"1. transient, authenticate"| VB
- EA -->|"2. control connection"| VM
- EB -->|"2. control connection"| VM
- EA -->|"2. control connection"| VS1
- EB -->|"2. control connection"| VS1
- EA -->|"2. control connection"| VS2
- EB -->|"2. control connection"| VS2
-```
+![validator, manager and two controllers, and the control connections each edge opens](../diagrams/02-control-connections.png)
+
+[Open the Excalidraw source](../diagrams/02-control-connections.excalidraw)
 
 So the count I should expect on an edge is roughly: number of TLOCs x (number of
 Controllers + 1 Manager). With two transports and two Controllers that is 6, plus
@@ -256,21 +192,9 @@ kinds of information:
  policy. That is why there is no per-pair IKE negotiation between every edge in the
  fabric.
 
-```mermaid
-flowchart LR
-    subgraph A["Site A"]
-        EA["Edge A<br/>system IP 10.0.0.1<br/>TLOC: 10.0.0.1, biz-internet, ipsec"]
-        PA["Prefix 192.168.10.0/24<br/>in VPN 10"]
-        PA --- EA
-    end
-    subgraph B["Site B"]
-        EB["Edge B<br/>system IP 10.0.0.2"]
-    end
-    VS["Controller"]
-    EA -->|"1. advertises OMP route<br/>plus its TLOC"| VS
-    VS -->|"2. applies policy,<br/>advertises to B"| EB
-    EA <==>|"3. IPsec tunnel built from<br/>the TLOC information"| EB
-```
+![an OMP route and its TLOC advertised to the controller, then to the far edge](../diagrams/02-what-omp-carries.png)
+
+[Open the Excalidraw source](../diagrams/02-what-omp-carries.excalidraw)
 
 OMP is also how a topology gets built. The Controller takes the routes and TLOCs it
 received, applies centralized policy, and advertises the result back out. Hub-and-spoke
@@ -299,28 +223,9 @@ common first problem and the sequence tells me where to look.
 
 ### The sequence
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant E as WAN Edge
-    participant V as Validator
-    participant C as Controller
-    participant M as Manager
-    E->>V: DTLS to UDP 12346
-    Note over E,V: mutual authentication in parallel
-    V->>E: certificate with organization name
-    E->>E: compare org name, verify signature against root CA
-    V->>E: 256-bit random challenge
-    E->>V: serial, chassis, board ID cert, signed challenge
-    V->>V: check serial file, verify signature and board ID cert
-    V->>E: Controller IPs and serial numbers
-    V->>C: announce the new device
-    Note over E,V: if the edge is behind NAT, each side is asked to start the session
-    E->>V: tear down the connection
-    E->>M: control connection, receives full configuration
-    E->>C: control connection, OMP routes and policy
-    Note over E: builds IPsec tunnels to peers, BFD starts measuring
-```
+![the onboarding sequence step by step between edge, validator, controller and manager](../diagrams/02-onboarding-sequence.png)
+
+[Open the Excalidraw source](../diagrams/02-onboarding-sequence.excalidraw)
 
 In words:
 

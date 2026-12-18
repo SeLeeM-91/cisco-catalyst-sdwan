@@ -30,22 +30,9 @@ are best, and hands the result to the other edges. That is why an edge can reach
 a site it has never spoken to: the controller told it about the prefix and about the TLOC to
 use as the next hop.
 
-```mermaid
-flowchart LR
-    EDGE["Edge at site 1<br/>local routes<br/>two TLOCs"]
-    subgraph RIB["Controller route table"]
-        TR["TLOC routes"]
-        OR["OMP routes<br/>prefix plus TLOC"]
-        SR["service routes<br/>service label"]
-    end
-    PEER["Edge at site 2"]
-    EDGE -->|"TLOC routes"| TR
-    EDGE -->|"OMP routes"| OR
-    EDGE -->|"service routes"| SR
-    TR -->|"redistributed"| PEER
-    OR -->|"redistributed"| PEER
-    SR -.->|"kept here"| KEEP["used for service steering"]
-```
+![TLOC, OMP and service routes in the controller route table and which of them reach the other edges](../diagrams/05-route-types.png)
+
+[Open the Excalidraw source](../diagrams/05-route-types.excalidraw)
 
 ## TLOC routes
 

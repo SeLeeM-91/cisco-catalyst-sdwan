@@ -88,12 +88,9 @@ The three mechanisms behind that table, which the next topics take apart one by 
 
 The word "SD-WAN" did not arrive with one product. The idea moved through four stages:
 
-```mermaid
-flowchart LR
-    A["Traditional WAN<br/>MPLS hub-and-spoke<br/>internet only at head office<br/>policy on every router"] --> B["Hybrid WAN<br/>MPLS plus internet<br/>two links, still per-device config<br/>backhauling still the default"]
-    B --> C["SD-WAN overlay<br/>control plane centralized<br/>any transport, encrypted tunnels<br/>application-aware path choice"]
-    C --> D["Cloud-era SD-WAN<br/>local internet breakout<br/>cloud on-ramp to AWS/Azure/GCP<br/>converging with cloud security (SASE)"]
-```
+![four stages from MPLS hub-and-spoke to cloud-era SD-WAN](../diagrams/01-evolution.png)
+
+[Open the Excalidraw source](../diagrams/01-evolution.excalidraw)
 
 Dated markers for that evolution, from industry sources rather than Cisco:
 
@@ -118,15 +115,9 @@ generic word.
 Cisco did not invent this. It bought the company that did, and then spent years folding
 that product into its own routers.
 
-```mermaid
-flowchart TD
-    V["2012: Viptela founded<br/>by engineers from Cisco and Juniper"] --> ST["2014: out of stealth<br/>vEdge routers, vSmart, vManage, vBond"]
-    ST --> BUY["1 May 2017: Cisco agrees to acquire Viptela<br/>1 August 2017: deal closes, 610 million USD"]
-    BUY --> VEDGE["2017-2018: vEdge era<br/>Viptela product sold as Cisco SD-WAN"]
-    VEDGE --> XE["2018: IOS XE SD-WAN 16.9<br/>SD-WAN on ISR and ASR routers<br/>controllers on 18.3"]
-    XE --> CAT8K["20 October 2020: Catalyst 8000 edge platforms<br/>8300, 8500, and the 8000V virtual router"]
-    CAT8K --> REBRAND["2022: rebranded Cisco Catalyst SD-WAN<br/>component renames from 20.12.1 and 17.12.1a"]
-```
+![timeline from Viptela in 2012 to the Catalyst SD-WAN rename in 2022](../diagrams/01-viptela-timeline.png)
+
+[Open the Excalidraw source](../diagrams/01-viptela-timeline.excalidraw)
 
 ### The acquisition
 

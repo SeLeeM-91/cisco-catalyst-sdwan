@@ -31,18 +31,9 @@ different people at different times:
 | How it gets there | Generated in Manager, signed, installed by Manager | Factory-installed, or installed from Manager |
 | What can go wrong | Wrong root chain, expired, wrong org name | Missing root, expired, not in the authorized serial list |
 
-```mermaid
-flowchart TB
-    ROOT["Root CA<br/>Cisco PKI root, or my enterprise root"]
-    ROOT --> C1["Controller certificate"]
-    ROOT --> C2["Validator certificate"]
-    ROOT --> C3["Manager certificate"]
-    ROOT --> E1["WAN Edge certificate<br/>factory SUDI, or enterprise-signed"]
-    C1 --- E1
-    C2 --- E1
-    C3 --- E1
-    E1 -.->|"trusts the same root"| ROOT
-```
+![the root CA signing the control certificates, and the edge trusting the same root](../diagrams/03-certificate-jobs.png)
+
+[Open the Excalidraw source](../diagrams/03-certificate-jobs.excalidraw)
 
 The single sentence version: **everything in the fabric has to chain back to the same
 root, and every device has to be on the list of who is allowed to join.**
@@ -76,15 +67,9 @@ chain and a signed certificate, and Manager installs it.
 | 2. Manual Cisco PKI | I generate CSRs in Manager, submit each one at the PnP Connect portal, download the signed certificate, upload it back | A CCO account with access to the Smart Account | For a Manager with no internet access |
 | 3. Enterprise CA | Upload the enterprise root chain first, generate a CSR per component, sign each at my own CA, upload the certificates back; Manager installs each on the right component | My own CA | SCEP enrollment is **not** supported for control components, so it is manual |
 
-```mermaid
-flowchart LR
-    M["Manager"] -->|"1. generate CSR<br/>per component"| CSR["CSR for Controller,<br/>Validator, Manager"]
-    CSR -->|"2a. automated Cisco PKI<br/>via Smart Account"| SIGN["Signed certificate"]
-    CSR -->|"2b. manual: PnP Connect portal"| SIGN
-    CSR -->|"2c. enterprise CA"| SIGN
-    SIGN -->|"3. upload to Manager"| M
-    M -->|"4. install on each<br/>control component"| CC["Controller,<br/>Validator, Manager"]
-```
+![CSR to signed certificate through Cisco PKI, PnP Connect or an enterprise CA](../diagrams/03-csr-flow.png)
+
+[Open the Excalidraw source](../diagrams/03-csr-flow.excalidraw)
 
 ### The CSR fields, because they cause real failures
 
@@ -112,21 +97,9 @@ Control Components")*
 Certificates prove identity. They do not decide who is allowed in. That is a separate
 mechanism, and there are two lists, both distributed by Manager.
 
-```mermaid
-flowchart TB
-    subgraph L1["Authorized control components list"]
-        A1["Certificate serial numbers of<br/>Manager, Controller, Validator"]
-        A2["Created automatically when the<br/>components are added in Manager"]
-        A1 --- A2
-    end
-    subgraph L2["WAN Edge authorized serial number list"]
-        B1["Digitally signed file of<br/>edge chassis/serial numbers"]
-        B2["From the PnP Connect portal,<br/>uploaded or synced by Smart Account"]
-        B1 --- B2
-    end
-    L1 --> CC["Distributed to all<br/>control components"]
-    L2 --> CC
-```
+![the two authorized lists and how they reach the control components](../diagrams/03-authorized-lists.png)
+
+[Open the Excalidraw source](../diagrams/03-authorized-lists.excalidraw)
 
 - **Authorized control component list.** Built from the certificate serial numbers of the
  components I add in Manager, and distributed to the control components. The Validator is

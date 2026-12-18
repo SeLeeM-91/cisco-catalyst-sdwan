@@ -85,19 +85,9 @@ The practical consequence: if the Manager has four vCPUs, a firewall rule that o
 that every core of every Controller and every Manager has to be connected to every
 Validator, and that missing cores cause data plane and management problems later.
 
-```mermaid
-flowchart LR
-    E["WAN Edge"]
-    V["Validator<br/>UDP 12346"]
-    M["Manager<br/>a port per core"]
-    C["Controller<br/>a port per core"]
-    E -.->|"1. authenticate,<br/>then dropped"| V
-    E -->|"2. configuration"| M
-    E -->|"3. OMP and policy"| C
-    M -->|"persistent"| V
-    C -->|"persistent"| V
-    M <-->|"one connection"| C
-```
+![which port the edge uses for each control component](../diagrams/04-ports.png)
+
+[Open the Excalidraw source](../diagrams/04-ports.excalidraw)
 
 *(Cisco docs - Design Guide, "Firewall Port Considerations" and Table 2, "DTLS, TLS, and
 IPsec ports for SD-WAN device connections")*
@@ -113,19 +103,9 @@ Each step adds 20, which is what keeps the five ranges from overlapping once off
 involved. The wait between attempts grows: about 1 minute on the first port, about 2
 minutes before 12386, about 5 before 12406, and about 6 before 12426.
 
-```mermaid
-flowchart LR
-    P0["12346"]
-    P1["12366"]
-    P2["12386"]
-    P3["12406"]
-    P4["12426"]
-    P0 -->|"after 1 min"| P1
-    P1 -->|"after 2 min"| P2
-    P2 -->|"after 5 min"| P3
-    P3 -->|"after 6 min"| P4
-    P4 -->|"starts over"| P0
-```
+![port hopping from 12346 through 12426 and back](../diagrams/04-port-hopping.png)
+
+[Open the Excalidraw source](../diagrams/04-port-hopping.excalidraw)
 
 Who hops, and who does not:
 
@@ -182,15 +162,9 @@ With the default offset of 0, an edge uses 12346, 12366, 12386, 12406, 12426. Wi
 1 it uses 12347, 12367, 12387, 12407, 12427. The rule for a shared NAT is simple: one device
 keeps offset 0, and the others get 1, 2, 3 and so on.
 
-```mermaid
-flowchart LR
-    subgraph NAT["One NAT, one public IP"]
-        E1["Edge 1<br/>offset 0<br/>12346"]
-        E2["Edge 2<br/>offset 1<br/>12347"]
-    end
-    E1 -->|"12346, 12366, ..."| CC["Manager and<br/>Controllers"]
-    E2 -->|"12347, 12367, ..."| CC
-```
+![two edges behind one NAT, each with its own port offset](../diagrams/04-port-offset.png)
+
+[Open the Excalidraw source](../diagrams/04-port-offset.excalidraw)
 
 The offset is a hint to the NAT, not a guarantee from it. If the NAT translates source ports
 without preserving the original, it can hand out a different port anyway - when several
