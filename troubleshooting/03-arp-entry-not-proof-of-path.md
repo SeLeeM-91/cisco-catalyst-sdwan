@@ -16,16 +16,9 @@ asked, it is refreshed only by its own timer, and it survives a dead path for as
 that timer runs, which is four hours by default. A ping needs a reply. An ARP entry needs
 nothing.
 
-```mermaid
-flowchart LR
-    subgraph L["Local, on the edge"]
-        ARP["ARP cache entry<br/>age 6 min<br/>4 hour timer"]
-    end
-    GI["GigabitEthernet1<br/>up"]
-    PATH["path beyond the transport<br/>down"]
-    FAR["far side"]
-    ARP --> GI --> PATH -.->|"nothing comes back"| FAR
-```
+![an ARP entry, a link that is up, and a path beyond the transport that is down](../diagrams/ts03-arp-entry.png)
+
+[Open the Excalidraw source](../diagrams/ts03-arp-entry.excalidraw)
 
 ## What I saw
 

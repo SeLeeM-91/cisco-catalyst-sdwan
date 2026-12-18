@@ -35,13 +35,9 @@ The five are 12346, 12366, 12386, 12406 and 12426, and the step between them is 
 waits are about 1 minute before the first hop, then about 2 minutes, then about 5, then
 about 6, and after the fifth port the cycle returns to 12346.
 
-```mermaid
-flowchart LR
-    P1["12346"] -->|"1 min"| P2["12366"]
-    P2 -->|"2 min"| P3["12386"]
-    P3 -->|"5 min"| P4["12406"]
-    P4 -->|"6 min"| P5["12426<br/>then back to 12346"]
-```
+![port hopping from 12346 to 12426 in one, two, five and six minute steps](../diagrams/ts02-port-hopping.png)
+
+[Open the Excalidraw source](../diagrams/ts02-port-hopping.excalidraw)
 
 Who hops matters. WAN Edge devices hop when they are establishing connections to the
 Validator, Manager and Controllers. Controllers and Manager are normally behind a NAT that
@@ -64,12 +60,9 @@ Its purpose is narrow and worth stating plainly: several edges behind one NAT de
 needing a different port so the NAT can identify which device a session belongs to. Cisco's
 example is two devices behind the same full-cone NAT, one left at 0 and the other set to 1.
 
-```mermaid
-flowchart LR
-    A["Edge A<br/>port-offset 0<br/>12346"] --> N["one public IP"]
-    B["Edge B<br/>port-offset 1<br/>12347"] --> N
-    N --> F["the far side sees<br/>two different ports"]
-```
+![two edges with different port offsets behind one public IP](../diagrams/ts02-port-offset.png)
+
+[Open the Excalidraw source](../diagrams/ts02-port-offset.excalidraw)
 
 The offset applies to the whole hop sequence, not just the first port. With offset 2 the
 device tries 12348, 12368, 12388, 12408 and 12428. The step stays 20, so the five ports
