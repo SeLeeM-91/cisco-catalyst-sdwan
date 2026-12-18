@@ -26,7 +26,7 @@ same and I do not want to mix them up:
 | `troubleshooting/` | One file per real problem: the symptom, what each command showed, the cause, and the Cisco pages behind it. |
 | `configs/` | CLI configuration with comments, once I have a lab to run it on. |
 | `automation/` | Python and Ansible against SD-WAN Manager, starting read-only. |
-| `diagrams/` | PNG diagrams for anything Mermaid cannot draw well. Most diagrams live inline in the notes as Mermaid, so they stay editable as text. |
+| `diagrams/` | One exported PNG per diagram, with its `.excalidraw` source next to it, so any diagram can be reopened and edited. |
 | `ROADMAP.md` | The full ordered topic list, ticked off as each one is written. |
 
 ## Topics
