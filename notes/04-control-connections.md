@@ -60,6 +60,14 @@ The TLS port can be moved off 23456 with `security control tls-port number`, any
 *(Cisco docs - Catalyst SD-WAN Security Configuration Guide, "Configure Control Plane
 Security Parameters"; Design Guide, "Control Connections")*
 
+One operational rule that belongs with TLS: keep the tunnel hello interval at 1000 and the
+hello tolerance at 12, which are the values Cisco specifies for TLS control connections.
+Longer values let the connection time out during a certificate install or renewal, and the
+new certificate is then marked invalid, which keeps the control component out of the fabric
+until it is fixed. Cisco notes that this can happen on Manager versions before 20.7.
+
+*(Cisco docs - Controller Certificate Deployment Guide, "Deploy" prerequisites)*
+
 ## The ports, and why there is more than one
 
 The base port for DTLS is 12346. The base port for TLS is 23456. That is the simple part.
@@ -245,6 +253,30 @@ control connection carrying traffic without dropping data, with the default time
 
 *(Cisco docs - Qualified Command Reference, `hello-interval`, `hello-tolerance` and
 `max-control-connections`)*
+
+### Reading the connection history
+
+`show sdwan control connection-history` lists every attempt with an error code, and the
+legend is long enough that I only keep the ones I have actually seen:
+
+| Code | Meaning |
+| --- | --- |
+| CTORGNMMIS | Certificate Org name mismatch |
+| CERTEXPRD | Certificate expired |
+| DISTLOC | TLOC disabled |
+| VB_TMO | Peer Validator timed out |
+| NOVMCFG | No configuration in Manager for the device |
+| SYSIPCHNG | System IP changed |
+| DUPSYSIPDEL | Duplicate system IP |
+| DUPSER | Duplicate serial number |
+
+The last four are the ones that catch people out. `NOVMCFG` is a device that reached the
+fabric before Manager had a configuration for it, `SYSIPCHNG` is the re-registration case
+from note 6, and the two duplicates are why a serial number and a system IP each have to be
+unique per device.
+
+*(Cisco docs - Qualified Command Reference, `show sdwan control connection-history`, "Legend
+for Errors")*
 
 ## What I would check on a device
 

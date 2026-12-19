@@ -143,8 +143,13 @@ Deployment Guide, "Manual Loading of Root Certificates")*
 | `show sdwan certificate root-ca-cert` | The root it trusts. If the issuer here is not the CA that signed the controllers, nothing will connect |
 | `show sdwan certificate validity` | One line: valid from, current date, valid until. Fastest way to spot an expired certificate |
 | `show sdwan certificate serial` | The certificate serial number, which is what the authorized list matches against |
-| `show sdwan certificate signing-request` | The CSR, for when I am signing one by hand |
+| `show sdwan certificate staged` | The certificate that is waiting to be installed. A failed install leaves it here rather than in `installed` |
 | `show sdwan control local-properties` | The summary I actually read first: `root-ca-chain-status`, `certificate-status`, `certificate-validity`, `organization-name`, plus the `enterprise-cert-*` fields |
+
+The CSR view is not an IOS XE command. The qualified command reference lists `installed`,
+`root-ca-cert`, `serial`, `validity`, `staged` and `reverse-proxy`, and nothing called
+`signing-request`. On vEdge the form is `show certificate signing-request`, without the
+`sdwan` word, which is where the confusion comes from.
 
 The control connection error to know: **CRTVERFL** (certificate verification failed). If it
 is a local error on the router, the router could not verify the controller's certificate,
@@ -159,6 +164,34 @@ correctly.
 *(Cisco docs - Qualified Command Reference; Support document "Troubleshoot Common SD-WAN
 Control and Data Plane Issues", document ID 222302)*
 
+## Time, before anything else
+
+A certificate can be correct and still not work, because every certificate is checked
+against the clock. Cisco's guidance is that all the control components and the edges have
+their time synchronized, and that configuring NTP is strongly recommended.
+
+One command answers whether that is happening:
+
+```
+Device# show ntp associations
+```
+
+No entries means no time source. The deployment guide's procedure then configures one, in
+the older form it uses for control components:
+
+```
+config terminal
+ system ntp server time.google.com
+ commit and-quit
+```
+
+On an IOS XE edge the equivalent is an `ntp server` line under `config-transaction`, and
+`show ntp associations` is the check on both. The point is the same either way: a clock that
+is far enough off validates the chain against the wrong date, and the control connection
+never comes up.
+
+*(Cisco docs - Controller Certificate Deployment Guide, "Ensure NTP is enabled")*
+
 ## The end of Symantec and DigiCert
 
 Cisco stopped sponsoring Symantec/DigiCert control component certificates on 31 March 2023.
@@ -171,6 +204,31 @@ This is the kind of thing that would have caught me in a real job: the fabric wo
 years and then one day it does not, because a certificate nobody was watching expired.
 
 *(Cisco docs - Prescriptive Deployment Guide, opening note)*
+
+## Renewal is the same procedure again
+
+A certificate that expires takes the control connections with it: with no valid certificate
+on the component, the control connections are disabled. Manager warns long before that. The
+Dashboard carries certificate warnings, and Configuration > Certificates > Controllers marks
+the expiry dates in yellow or red, months ahead.
+
+Renewal is not a separate procedure. It is the initial deployment run again: generate the
+CSR, get it signed, install it. The automated Cisco PKI path from the deployment guide:
+
+1. Administration > Settings, next to Controller Certificate Authorization, click Edit.
+2. Review the settings for accuracy, click Save.
+3. Configuration > Certificates, Controllers tab.
+4. On the far right of each component, select ... and Generate CSR.
+5. Manager retrieves and installs the signed certificates. Verify they have been updated.
+
+Two things to plan around. The control plane flaps briefly while certificates are replaced,
+the data plane does not, and Cisco suggests a one hour maintenance window even though the
+install itself takes minutes. And renew one component at a time, confirming that the control
+connection dropped and reformed before starting the next, because while the change is in
+progress a device with the new certificate cannot talk to a device with the old one.
+
+*(Cisco docs - Controller Certificate Deployment Guide, "Renew control component
+certificates")*
 
 ## Sources
 

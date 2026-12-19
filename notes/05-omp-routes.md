@@ -21,9 +21,10 @@ different devices for different reasons.
 ## What OMP does
 
 OMP is the control plane protocol of the overlay. Every edge runs it with every controller
-it has a control connection to, over the same DTLS or TLS tunnel, and it carries two things:
-the routes the edge learned from its own site, and the TLOCs that say where those routes
-can be reached.
+it has a control connection to, over the same DTLS or TLS tunnel, and it carries three kinds
+of route: TLOC routes that say where a transport endpoint is, OMP routes that carry the
+prefixes an edge learned at its own site, and service routes that advertise what a device
+can reach through a service.
 
 The controller takes those advertisements, keeps them in a route table, decides which paths
 are best, and hands the result to the other edges. That is why an edge can reach a prefix at
@@ -104,8 +105,7 @@ a path is or is not in use:
 | Inv | invalid |
 | U | TLOC unresolved |
 | Ext | extranet |
-| Dlg | staged |
-| DR | on-demand inactive |
+| Stg | staged |
 
 `C, I, R` on the mpls path and `Inv, U` on the biz-internet path is exactly the pair from
 the first troubleshooting note: the prefix is still in the table over both colors, but the
@@ -192,11 +192,18 @@ omp
  no discard-rejected
  graceful-restart
  timers
-  holdtime               60
+  holdtime               300
   advertisement-interval 1
   graceful-restart-timer 43200
   eor-timer              300
 ```
+
+The hold time in that output is the one that changes with the release, so it is worth
+knowing what the default is before reading it as a configuration choice. On the control
+components it is 300 seconds from 20.18.x, 5400 seconds on 20.16.x, 300 seconds from 20.12.1
+to 20.15.x, and 60 seconds before 20.12.1. On IOS XE it is 300 seconds from 17.18.1 and
+5400 seconds on 17.16.x. The advertisement interval default is 1 second, and Cisco
+recommends 5 seconds on edges and 20 on the controllers.
 
 ```
 vsmart1# show running-config omp

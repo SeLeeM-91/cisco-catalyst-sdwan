@@ -111,8 +111,9 @@ Four words that get mixed up:
 - **Transport side** - the WAN-facing side of an edge router. It lives in **VPN 0**,
  also called the transport VPN. Control connections and the tunnels themselves are
  built from here.
-- **Service side** - the LAN-facing side, where users and servers are. This uses VPNs
- 1 to 65527.
+- **Service side** - the LAN-facing side, where users and servers are. This uses the
+ service VPNs: the numbers other than 0 and 512, with 1 to 65525 excluding 512 as the
+ current supported range. Note 7 has the history of that number.
 
 That VPN 0 / service VPN split is the thing I need to remember for troubleshooting:
 if a device cannot join the fabric, I am looking at VPN 0, not at a service VPN. If a
@@ -145,9 +146,12 @@ Who connects to whom:
 
 [Open the Excalidraw source](../diagrams/02-control-connections.excalidraw)
 
-So the count I should expect on an edge is roughly: number of TLOCs x (number of
-Controllers + 1 Manager). With two transports and two Controllers that is 6, plus
-whatever the Validator handshake briefly added.
+The count follows from that, and it is not a multiplication of everything. The edge opens
+a control connection to **each Controller over every transport**, and **one** connection to
+Manager, over the first transport that comes up. So the count is TLOCs x Controllers, plus
+1 for Manager. Two transports and two Controllers is 4 + 1 = 5, plus whatever the Validator
+handshake briefly added. Counting a Manager connection per transport is the easy mistake,
+and note 4 says the same thing from the connection-history side.
 
 ### Ports
 
@@ -220,6 +224,23 @@ common first problem and the sequence tells me where to look.
 4. On the device: an initial configuration with at least the **Validator's IP address or
  DNS name**, its own system IP, site ID, organization name, and a transport interface
  in VPN 0 that can reach the Validator.
+
+### Device state: Valid, Invalid, Staging
+
+This is the answer to "it shows in Manager but nothing works". A device is on the authorized
+serial number list with one of three states, and only one of them passes traffic:
+
+- **Valid** - authorized to be fully operational in the fabric.
+- **Invalid** - not authorized, so no control connections form at all.
+- **Staging** - the device authenticates and forms control connections, but OMP sends it no
+  routes, data policies or TLOCs, so nothing is forwarded. It exists so a router can be
+  provisioned and tested before it joins production.
+
+When the authorized serial number list is imported there is a checkbox to validate devices.
+Tick it and every device is Valid; leave it and every device is Invalid until each one is
+set to Valid by hand.
+
+*(Cisco docs - Design Guide, "Authorized Serial Number List for WAN Edge Devices")*
 
 ### The sequence
 
