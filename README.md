@@ -44,8 +44,9 @@ so this table is the index of what is actually written.
 | 4 | Control connections in detail | DTLS or TLS and how to switch it, what each control connection actually carries, the ports and why there is more than one, port hopping and when to turn it off, port offset under NAT, how many connections an edge builds, and the timers | [notes/04-control-connections.md](notes/04-control-connections.md) |
 | 5 | OMP: TLOC routes, OMP routes and service routes | What each of the three route types carries, how a prefix resolves to a TLOC, why service routes stop at the controller, and the exact procedure for the two path limits that both default to 4 | [notes/05-omp-routes.md](notes/05-omp-routes.md) |
 | 6 | Identity on the fabric | The system IP, site ID, organization name, domain ID and colors, what each one decides, and what breaks when two devices disagree | [notes/06-identity-on-the-fabric.md](notes/06-identity-on-the-fabric.md) |
+| 7 | VPNs and segmentation | VPN 0 as the transport segment, VPN 512 as out-of-band management, the service VPNs, why a VPN is a VRF on IOS XE, the identifier carried in the packet, route leaking between segments, and the CLI to build and verify one | [notes/07-vpns-and-segmentation.md](notes/07-vpns-and-segmentation.md) |
 
-Status: started 2026, 6 of 35 topics written.
+Status: started 2026, 7 of 35 topics written.
 
 ## Troubleshooting
 
