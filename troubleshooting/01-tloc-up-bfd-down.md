@@ -27,6 +27,26 @@ path dies somewhere you cannot see from the edge.
 | Control connections | DTLS or TLS sessions to the Validator, Manager and Controllers | the local device and the controllers |
 
 
+## Two things called BFD
+
+Cisco ships two features under the same name, and which one I am looking at decides what a
+failure means:
+
+- **Legacy BFD**, from Cisco IOS XE Catalyst SD-WAN Release 17.3.1a, is BFD for the routing
+  protocols. It tracks a neighbor learned by BGP, OSPF or static routing so a dead path is
+  noticed faster than the protocol's own timers.
+- **Cisco Catalyst SD-WAN BFD**, which Cisco calls overlay BFD, is the one behind the BFD
+  column on the device list: the sessions built over the IPsec tunnels between edges, which
+  is what this note is about.
+
+They are configured and read differently, so the first question in a BFD problem is which
+one I am looking at. There is also a restriction worth knowing on IOS XE devices in
+controller mode: BFD for static routes is not supported, so legacy BFD cannot be used to
+track a static route there.
+
+*(Cisco docs - Routing Configuration Guide, "BFD protocol for Cisco SD-WAN", including
+"Restrictions for Cisco IOS XE Catalyst SD-WAN devices in controller mode")*
+
 ## Why the TLOC count stays the same
 
 A TLOC is the device's own connection to a transport. Cisco defines it as the combination

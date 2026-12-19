@@ -73,9 +73,11 @@ offsets are spaced by one, hops are spaced by twenty.
 
 This is the part that fixed my own confusion, and it needs no extra command.
 
-An offset cannot produce a port above 12365. The offset tops out at 19 and the base port is
-12346, so the entire offset range is 12346 to 12365. Anything from 12366 upward is a hop
-port, because 12366 is exactly one hop step above the base.
+An offset cannot produce a **first** port above 12365. The offset tops out at 19 and the
+base port is 12346, so the first port a device tries is always between 12346 and 12365. That
+holds for the first port only, because the offset shifts every port in the hop sequence: a
+device with offset 5 tries 12351, 12371, 12391, 12411 and 12431. A first port of 12366 or
+above is a hop port, because 12366 is exactly one hop step above the base.
 
 Then the scope settles the rest. An offset is one value per device, so it cannot make two
 TLOCs on the same box use different ports.
@@ -113,7 +115,7 @@ almost certainly offsets of 0 and 1, because a hop would have moved the second o
 | one device, one port between 12346 and 12365 | the base port plus that device's offset |
 | one device, two TLOCs on 12346 and 12366 | hopping on one TLOC |
 | two devices on 12346 and 12347 | offsets 0 and 1 |
-| a port of 12366 or above anywhere | a hop port, whatever the offset is |
+| a first port of 12366 or above | a hop port, since an offset can only reach 12365 on the first try |
 
 ## Where to look
 

@@ -35,8 +35,18 @@ which the tunnel allows anyway, so a service entry for bfd has nothing to do wit
 those sessions exist.
 
 That makes the command useless as a way to disable a session, and useless as a way to test
-what a session carries. Whatever `allow-service bfd` is for, it is not the switch behind
-that column.
+what a session carries.
+
+The defaults explain why. Cisco's command reference says DHCP, DNS, HTTPS and ICMP are
+enabled on a tunnel interface by default, and lists the services that cannot be disallowed
+as DHCP, DNS, NTP and STUN. `bfd` is in neither list, so `no allow-service bfd` removed
+something that was not on in the first place, and the overlay sessions never depended on it.
+
+What the entry is for is my reading rather than a Cisco sentence: allow-service decides
+which services the tunnel interface accepts, and a BFD relationship with a routing neighbor
+is the case where that would matter, not the overlay sessions counted on the device list. I
+am labelling that as inference because the pages give the defaults and the accepted values
+but do not say what the bfd value changes in the overlay case.
 
 ![Manager device list with all four edges green at Control 3/3, BFD 6/6 and TLOC 2/2](images/device-list-allow-service-no-change.jpg)
 
