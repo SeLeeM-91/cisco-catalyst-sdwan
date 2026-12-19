@@ -82,8 +82,9 @@ routing protocols that face the site. An interface in a service VPN connects to 
 site network, not to a WAN cloud, and can carry the usual per-segment features, BGP, OSPF,
 VRRP, QoS, shaping and policing.
 
-The numbers are where the documentation stops agreeing with itself, which is worth writing
-down rather than smoothing over. Three Cisco pages, three ranges:
+The numbers take a paragraph, because three Cisco pages give three different ranges. They
+are different vintages of one rule rather than three contradictions, and the release notes
+are where it is settled. The three, so the difference is on the page:
 
 | Page | Service VPN / VRF range it gives |
 | --- | --- |
@@ -91,15 +92,32 @@ down rather than smoothing over. Three Cisco pages, three ranges:
 | Same guide, "Configure VPN" | 1–65527, except 512 |
 | Segmentation Configuration Guide, 17.x | VRF ID range 1 to 65525, excluding 512 |
 
-All three agree on the only part that matters in practice: **0 and 512 are reserved, and
-everything else is available.** The upper bound is somewhere just under 65535 and the pages
-disagree by a few. If a design ever gets near it, the number to trust is the one in the
-release notes for that specific release, not this table.
+Read those as three snapshots of one rule that has moved, not three contradictions. The
+current rule is spelled out in the Release 17.15 release notes, under "VRF range":
+
+- Configurable VPN or VRF IDs are **1 to 65525, excluding 512**.
+- **0, 512 and 65526 and higher are reserved** and cannot be configured.
+- From Cisco IOS XE Catalyst SD-WAN Releases 17.9.7, 17.12.6, 17.15.4 and 17.18.1a, and
+  later, a device **does not redistribute routes that use VPNs or VRFs outside the
+  supported range**.
+
+That last line is the one that would cost me an afternoon. An out-of-range VPN does not
+fail at configuration time; it is accepted, and then its routes never go into OMP, so the
+segment looks configured and carries nothing. The same "Configure VPN" page that gives
+1–65527 also has a parameter table giving "0 through 65527" for IOS XE devices, which is
+the reason to check the release notes for the release in front of me rather than trusting
+any single table, this one included.
 
 There is a scale limit that does have a real number. Segmentation supported 300 VRFs per
 device originally; from Cisco IOS XE Catalyst SD-WAN Release 17.13.1a and Cisco Catalyst
 SD-WAN Control Components Release 20.13.1 that went to 2,000 VRFs in the overlay with up to
-500 on a single device.
+500 on a single device. That figure is platform-bound: the same page lists it for the
+ASR1001-HX, ASR1002-HX, C8500-12X, C8500-12X4QC, C8500L-8S4X and C8500-20X6C, and nothing
+else.
+
+Service VPNs are also an edge feature. On Cisco SD-WAN Controllers and on Manager devices
+only VPN 0 and VPN 512 support interface configuration, so there is no service VPN to build
+on a controller at all.
 
 ## The identifier that travels
 
@@ -135,12 +153,51 @@ Cisco describes three shapes:
 
 Leaked routes keep their properties, metric, source VPN, tags, administrative distance and
 origin, and route maps can filter what leaks. There is also an OMP administrative distance
-setting (range 1–251) so that a real OMP route can be preferred over a leaked one when both
-describe the same prefix.
+setting, so that a real OMP route can be preferred over a leaked one when both describe the
+same prefix; its documented range is one of the things below that is not settled.
 
 The usual reasons to use it are a central service that should not be duplicated per
-segment, reaching branches that have not migrated to SD-WAN yet, and managing service-side
-equipment through the underlay.
+segment, reaching branches that have not migrated to SD-WAN yet, managing service-side
+equipment through the underlay, and keeping PCI-scoped traffic on a zone-based firewall on
+the branch router.
+
+Two limits keep a leaking design safe at scale:
+
+- **OMP does not advertise leaked routes from a service VPN into the overlay.** Leaking is
+  local to the device that does it. That is what stops a leak from looping back through the
+  Controller to every other site.
+- Leaking puts routes into a routing table. It does not tell the routing protocol on that
+  interface about them, so the leaked routes still have to be redistributed to the
+  neighbors.
+
+When two sources offer the same prefix, the page gives the tie-break order. If both routes
+come from the same source VRF and one of them is replicated, the non-replicated route wins.
+Otherwise, in this order: smaller administrative distance, then smaller default
+administrative distance, then non-replicated over replicated, then the lexicographically
+smaller original VRF name, then unicast over multicast, then the oldest route.
+
+Inter-service leaking is the case where one service VPN needs a prefix from another on the
+same device. The shape is a replication in the receiving VRF plus a redistribution into
+whatever routing protocol faces the site:
+
+```
+vrf definition 2
+ rd 1:2
+ !
+ address-family ipv4
+  route-replicate from vrf 1 unicast static route-map VRF1_TO_VRF2
+  exit-address-family
+  exit
+!
+route-map VRF1_TO_VRF2 permit 1
+ match ip address prefix-list VRF1_TO_VRF2
+!
+router ospf 2 vrf 2
+ redistribute vrf 1 static route-map VRF1_TO_VRF2
+```
+
+Without the `redistribute vrf 1 static` line the routes exist in the VRF 2 table and OSPF
+never carries them to the LAN.
 
 ## Configuring it on an IOS XE edge
 
@@ -174,12 +231,21 @@ config-transaction
  exit
 ```
 
-The transport side is the global VRF, and it needs a tunnel interface plus the tunnel
-parameters that make it a TLOC:
+The transport side is the global VRF, on a different interface. Here the WAN is
+GigabitEthernet1 and the site-facing port is GigabitEthernet2. The tunnel number follows
+the WAN interface number, so GigabitEthernet0/0/2 would be Tunnel 2 and GigabitEthernet1
+here is Tunnel 1:
 
 ```
 config-transaction
- interface Tunnel 2
+ interface GigabitEthernet 1
+  no shutdown
+  ip address dhcp
+  exit
+exit
+
+config-transaction
+ interface Tunnel 1
   no shutdown
   ip unnumbered GigabitEthernet1
   tunnel source GigabitEthernet1
@@ -189,7 +255,7 @@ exit
 
 config-transaction
  sdwan
-  interface GigabitEthernet 2
+  interface GigabitEthernet 1
    tunnel-interface
     encapsulation ipsec
     color lte
@@ -198,6 +264,11 @@ config-transaction
   exit
  exit
 ```
+
+One interface cannot be both. The port in the service VRF faces the site, the port in the
+global VRF faces the transport and carries the tunnel. Cisco's own segmentation page runs
+the two together on GigabitEthernet2, which is a slip in the example rather than a thing
+that works.
 
 Then OMP has to advertise the VRF. Without this the segment exists on the box and goes
 nowhere, because the Controller never learns its routes:
@@ -248,9 +319,14 @@ global-address-family ipv4
   not what Manager thinks it sent.
 - `show ip route vrf 10` shows the segment's own table, and `show ip route` shows the
   global one.
-- In `show ip route`, a leaked route is marked with a `+`: `C+` is a replicated connected
-  route, and the legend line says "+ - replicated route". If the leak is configured and no
+- In `show ip route`, a leaked route carries a `+`: a replicated connected route shows as
+  `C +`, and the legend line says "+ - replicated route". If the leak is configured and no
   `+` appears, the leak is not working, regardless of what the configuration says.
+- The OMP administrative distance is the setting that decides whether a real OMP route or
+  a leaked route wins for the same prefix. Its documented range is not settled either: the
+  VPN template parameter table gives 1–251 for both IPv4 and IPv6, and the basic VPN
+  parameter table on the same page gives 1–255 for both. Staying inside 1–251 is safe on
+  any release; anything above it depends on the release notes.
 
 ## What I took from it
 
@@ -263,8 +339,11 @@ global-address-family ipv4
   cannot reach service VPN 2, until route leaking says otherwise.
 - The identifier carried in the packet is the reason segmentation scales past one router,
   and it is why the underlay never has to know about VRFs.
-- The VPN ID ranges in the docs do not fully agree, so the safe rule is the simple one:
-  avoid 0 and 512, and check the release notes before going anywhere near the ceiling.
+- The VPN ID rule is 1 to 65525 excluding 512, and 0, 512 and 65526 and higher are
+  reserved. What makes that worth memorizing is the failure mode: an out-of-range VPN is
+  accepted, then never redistributed, so the segment looks built and carries nothing.
+- Leaking is local. OMP does not carry leaked routes into the overlay, which is what keeps
+  a leaking design from looping at scale.
 
 ## Sources
 
@@ -290,3 +369,6 @@ Cisco, read 19 December 2026:
 - [Same guide, "Configure route leaking" - the `route-replicate` statements in both
  directions, the `show ip route` output with the `+` replicated-route marker, and the
  `show ip route vrf` verification](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/routing/routing-configuration-guide/route-leaking-between-vpns-ref/configure-route-leaking.html)
+- [Release Notes for Cisco IOS XE Catalyst SD-WAN Devices, Release 17.15.x, "VRF range" -
+ the 1 to 65525 rule, 0, 512 and 65526 and higher being reserved, and the releases from
+ which out-of-range VPNs and VRFs are not redistributed](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release/notes/17-15/sd-wan-rel-notes-xe-17-15.html)
