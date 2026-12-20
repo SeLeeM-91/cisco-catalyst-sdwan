@@ -16,7 +16,7 @@ Starting point: I know nothing about Cisco Catalyst SD-WAN beyond the general id
 - [x] 5. OMP: TLOC routes, OMP routes, service routes
 - [x] 6. Identity on the fabric: system IP, site ID, organization name, domain ID, colors
 - [x] 7. VPNs and segmentation: VPN 0 as transport, service VPNs, VRF
-- [ ] 8. Overlay topologies: hub-and-spoke, full mesh, partial mesh, regional hub
+- [x] 8. Overlay topologies: hub-and-spoke, full mesh, partial mesh, regional hub
 
 ## Part 2 - Provisioning and templates
 

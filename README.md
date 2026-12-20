@@ -45,8 +45,9 @@ so this table is the index of what is actually written.
 | 5 | OMP: TLOC routes, OMP routes and service routes | What each of the three route types carries, how a prefix resolves to a TLOC, why service routes stop at the controller, and the exact procedure for the two path limits that both default to 4 | [notes/05-omp-routes.md](notes/05-omp-routes.md) |
 | 6 | Identity on the fabric | The system IP, site ID, organization name, domain ID and colors, what each one decides, and what breaks when two devices disagree | [notes/06-identity-on-the-fabric.md](notes/06-identity-on-the-fabric.md) |
 | 7 | VPNs and segmentation | VPN 0 as the transport segment, VPN 512 as out-of-band management, the service VPNs, why a VPN is a VRF on IOS XE, the identifier carried in the packet, route leaking between segments, and the CLI to build and verify one | [notes/07-vpns-and-segmentation.md](notes/07-vpns-and-segmentation.md) |
+| 8 | Overlay topologies | Full mesh as the default and what it costs in sessions, hub-and-spoke as a control policy rather than a protocol role, partial mesh through mesh regions, regional hubs and border routers, and where each is configured | [notes/08-overlay-topologies.md](notes/08-overlay-topologies.md) |
 
-Status: started 2026, 7 of 35 topics written.
+Status: started 2026, 8 of 35 topics written.
 
 ## Troubleshooting
 
