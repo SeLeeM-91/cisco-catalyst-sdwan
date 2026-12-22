@@ -47,8 +47,9 @@ so this table is the index of what is actually written.
 | 7 | VPNs and segmentation | VPN 0 as the transport segment, VPN 512 as out-of-band management, the service VPNs, why a VPN is a VRF on IOS XE, the identifier carried in the packet, route leaking between segments, and the CLI to build and verify one | [notes/07-vpns-and-segmentation.md](notes/07-vpns-and-segmentation.md) |
 | 8 | Overlay topologies | Full mesh as the default and what it costs in sessions, hub-and-spoke as a control policy rather than a protocol role, partial mesh through mesh regions, regional hubs and border routers, and where each is configured | [notes/08-overlay-topologies.md](notes/08-overlay-topologies.md) |
 | 9 | Configuration Groups vs feature templates vs CLI templates | Feature templates as the building blocks and device templates as their consolidation, configuration groups and feature profiles as the newer reusable model, the three things called a CLI template, the overwrite rule, and which one to use when | [notes/09-configuration-groups-templates-cli.md](notes/09-configuration-groups-templates-cli.md) |
+| 10 | System settings in a template | System IP and site ID as per-device variables, the organization name as a Manager setting that gets appended, port hopping and the port offset, the rest of the system fields, and where each lives in a device template against a configuration group | [notes/10-system-settings-in-a-template.md](notes/10-system-settings-in-a-template.md) |
 
-Status: started 2026, 9 of 35 topics written.
+Status: started 2026, 10 of 35 topics written.
 
 ## Troubleshooting
 
