@@ -78,29 +78,56 @@ Groups page, reusing profiles that already exist.
 
 ## Where CLI templates fit
 
-This is the part that confused me, because "CLI template" is used for three different
-things in the documentation:
+Two paths reach the same place, and the confusion is that the word "CLI" describes both the
+route and the thing it produces.
 
-- **A CLI-based device template.** A device template whose content is CLI text instead of
-  forms. It owns the whole device configuration, like any device template.
-- **A CLI add-on feature template.** A feature template that carries commands the standard
-  forms cannot express. Cisco is explicit that it is not a replacement for feature templates
-  but an enhancement: its commands take priority over the feature templates during a merge,
-  only one is allowed per device template, and only qualified commands are accepted. Every
-  command should be tested on the device before it goes in.
-- **A device configuration-based CLI template.** From 17.2.1r and 20.1.1, a template that
-  specifies configuration in yang-cli, pushes only the difference between the device and the
-  template, and previews the changes before deployment. These are used alongside feature
-  templates and policies rather than instead of them.
+**The form path.** One feature template per feature, filled in on a form. Then a device
+template that stacks those feature templates. Then the device template is attached to the
+device.
 
-Cisco's own order of preference for something the GUI cannot do is: a normal feature template
-plus a CLI add-on feature template first, and the device configuration-based CLI template
-only when that is not enough.
+**The CLI path.** Configuration > Templates > Device Templates, then Create Template and
+choose CLI Template. There is no separate layer under it and no feature templates
+underneath: the CLI template you create is the device template. You pick the device model,
+choose Device configuration, and type, paste or upload the configuration that appears in
+`show sdwan running-config`. Any value can become a variable, either by selecting it and
+clicking Create Variable or by typing `{{ name }}` directly, and the values are filled in per
+device after the template is attached.
 
-The warning that belongs with all three: when a CLI template is pushed, Manager overwrites
-the existing configuration on the device and loads what the template says. The template
-cannot carry just the new part. It has to contain the complete configuration the device
-needs, which is why the first step is always to read the device with
+"From CLI" does not mean the Manager server's own CLI. Nothing is typed on the vManage box
+and nothing runs there. It means the template's content is CLI text for the router, entered
+through Manager's web form.
+
+```mermaid
+flowchart LR
+    subgraph FORM["Form path"]
+    F1["Feature templates<br/>system, VPN interface, routing"] --> F2["Device template<br/>stacks the feature templates"]
+    end
+    subgraph CLIPATH["CLI path"]
+    C1["CLI template<br/>configuration text with variables"]
+    end
+    F2 -->|"attach to the device"| D["Device<br/>configuration replaced"]
+    C1 -->|"is already the device template,<br/>attach to the device"| D
+```
+
+Inside that path there are two modes. **Device configuration** takes the IOS XE commands as
+they appear in `show sdwan running-config`, pushes only the difference between the device and
+the template, and previews the changes before deployment. **Intent-based** takes the older
+vEdge-style intent syntax and translates it to IOS XE syntax. From 17.2.1r and 20.1.1 both
+are available, and both produce a device template.
+
+The thing that is genuinely an add-on rather than a path is the **CLI add-on feature
+template**. That one is a feature template, so it sits inside a form-built device template
+next to the normal feature templates, and it carries commands the forms cannot express. Its
+commands take priority over the other feature templates during a merge, only one is allowed
+per device template, and only qualified commands are accepted, so each command should be
+tested on the device before it goes in. Cisco's order of preference for something the GUI
+cannot do is the normal feature template plus a CLI add-on feature template first, and a
+device configuration CLI template only when that is not enough.
+
+**Where both paths end.** One device template per device, owning the whole configuration, and
+attaching it replaces the configuration the device had. That is why the CLI path is not a
+small addition to a device template; it is a device template. The template cannot carry just
+the new part, which is why the first step is always to read the device with
 `show sdwan running-config` and build the template from that.
 
 ## Which one to use
