@@ -58,8 +58,7 @@ So the nesting is group, then profile, then feature, against the older device te
 feature template. The practical difference is reuse: a profile can be shared across several
 configuration groups, and the group is what gets attached to devices.
 
-The release history matters if I meet it in a live network, because the feature grew in
-phases:
+The release history just FYI:
 
 | What | IOS XE | Manager |
 | --- | --- | --- |
@@ -70,11 +69,6 @@ phases:
 | Default values for device-specific variables, creating a group without a workflow | 17.15.1a | 20.15.1 |
 | Device tagging for dual device sites | 26.1.1 | 26.1.1.1 |
 
-Two things in that table are worth remembering. Dual device site configuration, where one
-group covers a primary and a secondary router and the WAN and LAN interfaces are split
-between them, only arrived in 17.12.1a. And before 17.15.1a a configuration group had to be
-created through a workflow; from 17.15.1a it can be built directly on the Configuration
-Groups page, reusing profiles that already exist.
 
 ## Where CLI templates fit
 
