@@ -97,17 +97,9 @@ device after the template is attached.
 and nothing runs there. It means the template's content is CLI text for the router, entered
 through Manager's web form.
 
-```mermaid
-flowchart LR
-    subgraph FORM["Form path"]
-    F1["Feature templates<br/>system, VPN interface, routing"] --> F2["Device template<br/>stacks the feature templates"]
-    end
-    subgraph CLIPATH["CLI path"]
-    C1["CLI template<br/>configuration text with variables"]
-    end
-    F2 -->|"attach to the device"| D["Device<br/>configuration replaced"]
-    C1 -->|"is already the device template,<br/>attach to the device"| D
-```
+![two paths to the same device template: feature templates stack into a device template, a CLI template is itself the device template, and both are attached to the device](../diagrams/09-two-paths.png)
+
+[Open the Excalidraw source](../diagrams/09-two-paths.excalidraw)
 
 Inside that path there are two modes. **Device configuration** takes the IOS XE commands as
 they appear in `show sdwan running-config`, pushes only the difference between the device and
