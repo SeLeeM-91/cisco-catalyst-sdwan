@@ -22,7 +22,7 @@ Starting point: I know nothing about Cisco Catalyst SD-WAN beyond the general id
 
 - [x] 9. Configuration Groups vs feature templates vs CLI templates
 - [x] 10. System settings in a template: system IP, site ID, org name, ports
-- [ ] 11. Transport and VPN interface templates: TLOC, color, allow-service
+- [x] 11. Transport and VPN interface templates: TLOC, color, allow-service
 - [ ] 12. Service-side routing with OSPF
 - [ ] 13. Service-side routing with BGP
 - [ ] 14. Device variables and attaching a device to templates

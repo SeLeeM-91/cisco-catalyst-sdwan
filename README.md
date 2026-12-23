@@ -48,8 +48,9 @@ so this table is the index of what is actually written.
 | 8 | Overlay topologies | Full mesh as the default and what it costs in sessions, hub-and-spoke as a control policy rather than a protocol role, partial mesh through mesh regions, regional hubs and border routers, and where each is configured | [notes/08-overlay-topologies.md](notes/08-overlay-topologies.md) |
 | 9 | Configuration Groups vs feature templates vs CLI templates | Feature templates as the building blocks and device templates as their consolidation, configuration groups and feature profiles as the newer reusable model, the three things called a CLI template, the overwrite rule, and which one to use when | [notes/09-configuration-groups-templates-cli.md](notes/09-configuration-groups-templates-cli.md) |
 | 10 | System settings in a template | System IP and site ID as per-device variables, the organization name as a Manager setting that gets appended, port hopping and the port offset, the rest of the system fields, and where each lives in a device template against a configuration group | [notes/10-system-settings-in-a-template.md](notes/10-system-settings-in-a-template.md) |
+| 11 | Transport and VPN interface templates | The transport interface in VPN 0 and the tunnel interface under it, the three parts of a TLOC and where each one is set, the color values and the private colors, allow-service and what a tunnel carries by default, GRE and IPsec encapsulation, and where the tunnel block sits in a configuration group against a device template | [notes/11-transport-and-vpn-interface-templates.md](notes/11-transport-and-vpn-interface-templates.md) |
 
-Status: started 2026, 10 of 35 topics written.
+Status: started 2026, 11 of 35 topics written.
 
 ## Troubleshooting
 
