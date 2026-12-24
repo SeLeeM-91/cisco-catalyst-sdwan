@@ -68,7 +68,7 @@ VPN 512 is out-of-band management, and it has three properties worth knowing:
 - It is local to the device. It is not advertised in the overlay.
 - On IOS XE it is the VRF `Mgmt-Intf`.
 
-The consequence of the second point: if I want a management network that is reachable
+The consequence of the second point: if you want a management network that is reachable
 across the overlay, VPN 512 is the wrong number. Cisco says to create a VPN with a number
 other than 512 for that.
 
@@ -315,7 +315,7 @@ global-address-family ipv4
 - `show ip vrf brief` lists the VRFs and their interfaces. This is the first check that a
   service VRF exists and that an interface is actually in it.
 - `show sdwan running-config` shows what the device is really running, including the
-  `vrf forwarding` lines and the `sdwan` block, which is what I want after a template push,
+  `vrf forwarding` lines and the `sdwan` block, which is what you want after a template push,
   not what Manager thinks it sent.
 - `show ip route vrf 10` shows the segment's own table, and `show ip route` shows the
   global one.
@@ -347,7 +347,7 @@ global-address-family ipv4
 
 ## Sources
 
-Cisco, read 19 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Network Configuration Guide, Releases 26.x and Later, "VPN" - the
  three types of VPN, the ranges, what VPN 0 requires, the tunnel interface rules, and VPN

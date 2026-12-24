@@ -128,7 +128,7 @@ On the firewall side this means opening all five base ports, and all five plus t
 for any edge that uses an offset. Opening only 12346 gives a fabric that works until the
 day it does not.
 
-### Turning it off, and why I would
+### Turning it off
 
 ```
 system
@@ -257,7 +257,7 @@ control connection carrying traffic without dropping data, with the default time
 ### Reading the connection history
 
 `show sdwan control connection-history` lists every attempt with an error code, and the
-legend is long enough that I only keep the ones I have actually seen:
+legend is long enough that the codes worth keeping are the ones you will actually meet:
 
 | Code | Meaning |
 | --- | --- |
@@ -280,13 +280,13 @@ for Errors")*
 
 ## What I would check on a device
 
-| Command | What I look at |
+| Command | What it shows |
 | --- | --- |
 | `show sdwan control connections` | Peer type, protocol (dtls or tls), peer private and public IP and port, color, state, uptime. The public port is what the NAT is actually using |
 | `show sdwan control local-properties` | The same private and public port view, plus the certificate and organization fields from topic 3 |
 | `show sdwan control connections-history` | Past connection attempts and why they failed, when the current state looks fine but the uptime is short |
 
-Three patterns I would look for first:
+Three patterns to look for first:
 
 - A connection that is up but flapping on a fixed interval points at port hopping, not at
   the network - especially on a TLOC with no BFD session.
@@ -301,7 +301,7 @@ Three patterns I would look for first:
 
 ## Sources
 
-Cisco, read 16 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Design Guide - "Control Connections", "WAN Edge Control
  Connections", "Control Connection Summary", "Firewall Port Considerations" with the DTLS,

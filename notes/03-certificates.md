@@ -27,7 +27,7 @@ different people at different times:
 | | Control components | WAN edges |
 | --- | --- | --- |
 | Who needs one | Manager, Controller, Validator | Every edge router |
-| Who signs it | Cisco PKI, or my enterprise CA | Cisco PKI, my enterprise CA, or it ships from the factory |
+| Who signs it | Cisco PKI, or the enterprise CA | Cisco PKI, the enterprise CA, or it ships from the factory |
 | How it gets there | Generated in Manager, signed, installed by Manager | Factory-installed, or installed from Manager |
 | What can go wrong | Wrong root chain, expired, wrong org name | Missing root, expired, not in the authorized serial list |
 
@@ -61,11 +61,11 @@ Prescriptive Deployment Guide, "Choosing a Method")*
 Three supported methods. All three end the same way: each control component holds a root
 chain and a signed certificate, and Manager installs it.
 
-| Method | How it works | What I need | Notes |
+| Method | How it works | What you need | Notes |
 | --- | --- | --- | --- |
 | 1. Automated Cisco PKI (recommended) | Manager generates a CSR per component and submits it to Cisco PKI; the signed certificate is fetched and installed with no manual step | Smart Account credentials, DNS and TCP 443 to Cisco, Manager 19.1 or later | The simplest path, and the one Cisco recommends |
-| 2. Manual Cisco PKI | I generate CSRs in Manager, submit each one at the PnP Connect portal, download the signed certificate, upload it back | A CCO account with access to the Smart Account | For a Manager with no internet access |
-| 3. Enterprise CA | Upload the enterprise root chain first, generate a CSR per component, sign each at my own CA, upload the certificates back; Manager installs each on the right component | My own CA | SCEP enrollment is **not** supported for control components, so it is manual |
+| 2. Manual Cisco PKI | Generate CSRs in Manager, submit each one at the PnP Connect portal, download the signed certificate, upload it back | A CCO account with access to the Smart Account | For a Manager with no internet access |
+| 3. Enterprise CA | Upload the enterprise root chain first, generate a CSR per component, sign each at your own CA, upload the certificates back; Manager installs each on the right component | Your own CA | SCEP enrollment is **not** supported for control components, so it is manual |
 
 ![CSR to signed certificate through Cisco PKI, PnP Connect or an enterprise CA](../diagrams/03-csr-flow.png)
 
@@ -76,7 +76,7 @@ chain and a signed certificate, and Manager installs it.
 In Manager: **Administration > Settings > Controller Certificate Authorization > Edit >
 Enterprise Root Certificate > Set CSR Properties**.
 
-| Field | What I need to know |
+| Field | What you need to know |
 | --- | --- |
 | Domain Name | Network domain name, **maximum 17 characters** |
 | Organizational Unit | Not editable. Auto-filled with the organization name from Administration > Settings > Organization Name |
@@ -111,8 +111,8 @@ mechanism, and there are two lists, both distributed by Manager.
  Manager then distributes it to all control components. Since Manager 20.3.1 an unsigned
  `.csv` serial list is also accepted, which avoids needing the PnP portal at all.
 
-That second list is the piece I did not know about before this topic: buying the router is
-not enough, its serial has to be in a file that Manager knows about.
+Buying the router is not enough. Its serial has to be in a file that Manager knows
+about.
 
 *(Cisco docs - Prescriptive Deployment Guide, "Authorized List Model" and "Process 2:
 Deploying the Signed WAN Edge Authorized Serial Number List")*
@@ -156,7 +156,7 @@ is a local error on the router, the router could not verify the controller's cer
 and the usual cause is that the router does not have the root certificate of the CA that
 signed it.
 
-One quirk worth remembering because it will waste my time one day: if an enterprise
+One quirk: if an enterprise
 certificate is configured for a Catalyst 8000V through Manager, the `enterprise-cert-*`
 fields in `show sdwan control local-properties` show nothing. On hardware they populate
 correctly.
@@ -232,7 +232,7 @@ certificates")*
 
 ## Sources
 
-Cisco, read 15 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Control Components Certificates and Authorized Serial Number File,
  Prescriptive Deployment Guide - the three signing methods, the authorized lists, root

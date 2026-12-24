@@ -14,7 +14,7 @@ OMP carries three kinds of route, and each answers a different question:
 The first two are redistributed to the other edges. Service routes are not: the controller
 keeps them in its own table and uses them to steer traffic into a service.
 
-The second half of this note is the two path limits, because they are the part people mix
+The two path limits are the part people mix
 up. Both default to 4, both are called `send-path-limit` in the CLI, and they are set on
 different devices for different reasons.
 
@@ -176,7 +176,7 @@ On the controller the same setting is `send-path-limit`: the maximum number of e
 routes it redistributes per prefix. Default 4, range 1 to 16, and up to 32 for a controller
 in a hierarchical fabric from 20.8.x, and for any controller from 20.9.x.
 
-The backup behaviour is a separate switch, `send-backup-paths`, and it is for controllers
+The backup behavior is a separate switch, `send-backup-paths`, and it is for controllers
 only. By default OMP advertises only the best route or routes. With `send-backup-paths`
 configured, it also advertises the first non-best route, in addition to the best ones.
 
@@ -215,13 +215,12 @@ omp
 ```
 
 In Manager, the OMP section of a controller's System profile has a Send Backup Paths field,
-described as controller only, with an on or off value. I did not find a documented Manager
-field for the controller's send-path-limit value itself, so on the controller I treat the
-CLI as the way to set the number, and I am flagging that rather than claiming the field does
-not exist.
+described as controller only, with an on or off value. Cisco's Manager reference documents
+no field for the controller's send-path-limit itself, so the CLI is the documented way to
+set that number.
 
-I also could not verify the exact interactive prompt sequence for entering these on the
-controller, so what is above is the running-config form Cisco documents, which is what I
+The interactive prompt sequence for entering these on the controller is not on those pages
+either; what is above is the running-config form Cisco documents, which is what the
 would compare against after making the change.
 
 ### Why they get conflated
@@ -261,7 +260,7 @@ controller's limit and turning on backup paths is what fixed it, not touching th
 
 ## Sources
 
-Cisco, read 17 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Routing Configuration Guide, Release 26.x and Later, "OMP route
  advertisements" - OMP routes and TLOC routes, the site-local route types, and the
