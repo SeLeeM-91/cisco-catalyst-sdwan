@@ -1,31 +1,14 @@
-# Cisco Catalyst SD-WAN study notes
+# Cisco Catalyst SD-WAN notes
 
-My own study notes and lab work for Cisco Catalyst SD-WAN. I am learning this from
-zero, and I keep it here so I can see what I actually covered and
-when.
-
-This is not production configuration and it is not a course. It is what I understood
-after reading the official Cisco documentation, Where a line here is wrong, the mistake is mine, not Cisco's.
-
-## How I label where a fact came from
-
-Every note marks where each claim came from, because these three things are not the
-same and I do not want to mix them up:
-
-- **Cisco docs** - read in Cisco's official documentation. The exact pages are linked
-  at the end of each note.
-- **DevNet sandbox** - seen in a Cisco DevNet SD-WAN sandbox session.
-- **Own lab** - seen on equipment I run myself.
-
+Notes on Cisco Catalyst SD-WAN: how each piece works, the commands that show it, and the
+Cisco pages behind it. Sources are listed at the end of every note.
 
 ## Repository layout
 
 | Path | What goes in it |
 | --- | --- |
-| `notes/` | One file per topic: how a piece works, what I checked, and the Cisco documentation I read for it. |
+| `notes/` | One file per topic: how a piece works, what to check, and the Cisco documentation behind it. |
 | `troubleshooting/` | One file per real problem: the symptom, what each command showed, the cause, and the Cisco pages behind it. |
-| `configs/` | CLI configuration with comments, once I have a lab to run it on. |
-| `automation/` | Python and Ansible against SD-WAN Manager, starting read-only. |
 | `diagrams/` | One exported PNG per diagram, with its `.excalidraw` source next to it, so any diagram can be reopened and edited. |
 | `ROADMAP.md` | The full ordered topic list, ticked off as each one is written. |
 
@@ -49,13 +32,14 @@ so this table is the index of what is actually written.
 | 9 | Configuration Groups vs feature templates vs CLI templates | Feature templates as the building blocks and device templates as their consolidation, configuration groups and feature profiles as the newer reusable model, the three things called a CLI template, the overwrite rule, and which one to use when | [notes/09-configuration-groups-templates-cli.md](notes/09-configuration-groups-templates-cli.md) |
 | 10 | System settings in a template | System IP and site ID as per-device variables, the organization name as a Manager setting that gets appended, port hopping and the port offset, the rest of the system fields, and where each lives in a device template against a configuration group | [notes/10-system-settings-in-a-template.md](notes/10-system-settings-in-a-template.md) |
 | 11 | Transport and VPN interface templates | The transport interface in VPN 0 and the tunnel interface under it, the three parts of a TLOC and where each one is set, the color values and the private colors, allow-service and what a tunnel carries by default, GRE and IPsec encapsulation, and where the tunnel block sits in a configuration group against a device template | [notes/11-transport-and-vpn-interface-templates.md](notes/11-transport-and-vpn-interface-templates.md) |
+| 12 | Service-side routing with OSPF | OSPF between the edge and the LAN, the template's areas, interfaces and timers, which OSPF routes OMP takes automatically and which need `advertise ospf external`, and how the LAN gets remote prefixes back | [notes/12-service-side-routing-with-ospf.md](notes/12-service-side-routing-with-ospf.md) |
 
-Status: started 2026, 11 of 35 topics written.
+Status: started 2026, 12 of 35 topics written.
 
 ## Troubleshooting
 
-Problems I actually hit, written up the same way as the notes: the symptom, the commands
-and what they showed, the cause, and the Cisco documentation that explains it.
+Problems worth writing down: the symptom, the commands and what they showed, the cause,
+and the Cisco documentation that explains it.
 
 | # | Symptom | What it covers | Note |
 | --- | --- | --- | --- |
