@@ -2,8 +2,10 @@
 
 ## The short version
 
-I have one controller one validator one manager and total of 4 sites each have one edge router with 2 transport connections [MPLS, Internet], The Manager device list has three columns that look like they measure the same thing:
-TLOC status, BFD sessions, and control connections. They do not. Each one is built from a
+The topology: one Controller, one Validator, one Manager, four sites, and one edge router
+per site with two transports (MPLS and internet). The Manager device list has three columns
+that look like they measure the same thing: TLOC status, BFD sessions, and control
+connections. They do not. Each one is built from a
 different test at a different end of the network, and they can disagree for a long time
 without any of them being wrong.
 
@@ -249,7 +251,7 @@ path.
 
 ## Sources
 
-Cisco, read 16 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Network Monitoring Guide, Release 26.x and Later, "BFD protocol" -
  the hello interval and multiplier, the three session states and the peer response table,

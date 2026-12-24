@@ -49,10 +49,9 @@ the connected prefix on the interface, and the `clear ip arp` that threw the ent
 I cleared the entry with `clear ip arp 172.16.1.2` and brought the port back up. The ping
 worked and the BFD sessions came back.
 
-It did not reproduce. I ran the same sequence again and the stale entry did not come back,
-so what is written here is an observation from one run and not a defect I can describe or
-predict. The lesson below does not depend on reproducing it, which is why I am keeping the
-note.
+On a repeat run the stale entry did not come back, so what is described below is one
+observation and not a defect that can be reproduced on demand. The lesson does not depend on
+reproducing it.
 
 ## Why the entry was still there
 
@@ -89,8 +88,8 @@ Only things that need an answer from the other end:
   of the peer going quiet. In the screenshot above the three biz-internet sessions are down
   with transitions counted, which is the far end failing to answer.
 
-Everything else in this note, ARP, CEF, the interface state, the TLOC state from note 1, is
-the device describing itself.
+Everything else here, ARP, CEF, the interface state, the TLOC state from note 1, is the
+device describing itself.
 
 ## What I would do next time
 
@@ -114,7 +113,7 @@ trusting, which is the whole argument of the first troubleshooting note.
 
 ## Sources
 
-Cisco, read 16 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco IP Addressing Configuration Guide, "Address Resolution Protocol" - the ARP timeout
  default of 14400 seconds, dynamic entries being kept for a period and then removed, the
