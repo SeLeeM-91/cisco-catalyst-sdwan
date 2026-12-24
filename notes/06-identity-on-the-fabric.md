@@ -117,7 +117,7 @@ controllers in another, however correct everything else is.
 ## Color
 
 A color is a software construct that identifies the transport tunnel. It is the second part
-of the TLOC, and it is the part people change when they are reorganising transports.
+of the TLOC, and it is the part people change when they are reorganizing transports.
 
 The documented values are 3g, biz-internet, blue, bronze, custom1, custom2, custom3, default,
 gold, green, lte, metro-ethernet, mpls, private1 through private6, public-internet, red and
@@ -175,7 +175,7 @@ stays up with nothing behind it.
 
 ## Sources
 
-Cisco, read 18 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Terminology - the definitions of system IP address, site ID,
  organization name, domain ID and TLOC color](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/terminology/sd-wan-terminologies.html)

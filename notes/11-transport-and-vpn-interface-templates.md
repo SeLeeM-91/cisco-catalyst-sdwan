@@ -113,7 +113,7 @@ The form and the command reference do not list the same names. The Allow Service
 the configuration group and feature template forms offers All, BGP, DHCP, NTP, SSH, DNS,
 ICMP, HTTPS, OSPF, STUN, SNMP, NETCONF and BFD. The command reference enumerates sshd where
 the form says SSH, and leaves SNMP out of its list even though its own example uses
-`no allow-service snmp`. I would trust the form for the full set, the command reference for
+`no allow-service snmp`. Trust the form for the full set, the command reference for
 the spelling, and the device's running configuration for what is actually there.
 
 ## Encapsulation
@@ -127,10 +127,10 @@ the spelling, and the device's running configuration for what is actually there.
 - **Both on one tunnel:** Cisco creates two TLOCs for the interface, with the same IP address
   and the same color, differing only in encapsulation.
 
-One gap I did not close: the 17.x feature template page for the VPN Ethernet interface lists
-Color and Allow Service in its tunnel section but no Encapsulation field, while the
-configuration group form and the CLI both take gre or ipsec. I have not confirmed how GRE is
-set from a classic device template on IOS XE, so I would look at the form on the Manager
+One field is documented unevenly: the 17.x feature template page for the VPN Ethernet
+interface lists Color and Allow Service in its tunnel section but no Encapsulation field,
+while the configuration group form and the CLI both take gre or ipsec. How GRE is set from a
+classic device template on IOS XE is not on that page, so check the form on the Manager
 version in use before planning it that way.
 
 ## The rest of the tunnel block
@@ -200,7 +200,7 @@ default, so the range only matters once you decide to set it by hand.
 
 ## Sources
 
-Cisco, read 23 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Network Configuration Guide, Releases 26.x and Later, "TLOC" - the
  three components, one tunnel interface on a Controller or Manager and up to eight on an IOS

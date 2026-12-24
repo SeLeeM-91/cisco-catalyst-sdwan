@@ -147,7 +147,7 @@ the new part, which is why the first step is always to read the device with
 
 ## Sources
 
-Cisco, read 21 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Control Components and Device Management Guide, Releases 26.x and
  Later, "Configure Devices" - the two template types, the feature template and device

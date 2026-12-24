@@ -106,8 +106,8 @@ The fields around those four, from the same reference:
 
 The console baud rate is the one field where the pages disagree: the configuration groups
 reference gives 9600 as the default, and the systems and interfaces guide gives 115200 for
-the same field. Both list the same values (1200 to 115200). I would read the value off the
-device rather than assume either default.
+the same field. Both list the same values (1200 to 115200). Read the value off the device rather than
+assume either default.
 
 ## Where these live in each model
 
@@ -144,7 +144,7 @@ device rather than assume either default.
 
 ## Sources
 
-Cisco, read 22 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Systems and Interfaces Guide, Release 20.x, "Cisco Catalyst SD-WAN
  Basic System Overview" - the host properties, the system IP as a fixed location and router
