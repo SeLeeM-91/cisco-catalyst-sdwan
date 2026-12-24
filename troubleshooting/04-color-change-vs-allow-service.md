@@ -42,11 +42,11 @@ enabled on a tunnel interface by default, and lists the services that cannot be 
 as DHCP, DNS, NTP and STUN. `bfd` is in neither list, so `no allow-service bfd` removed
 something that was not on in the first place, and the overlay sessions never depended on it.
 
-What the entry is for is my reading rather than a Cisco sentence: allow-service decides
+What the entry is for is an inference rather than a Cisco sentence: allow-service decides
 which services the tunnel interface accepts, and a BFD relationship with a routing neighbor
-is the case where that would matter, not the overlay sessions counted on the device list. I
-am labelling that as inference because the pages give the defaults and the accepted values
-but do not say what the bfd value changes in the overlay case.
+is the case where that would matter, not the overlay sessions counted on the device list.
+The pages give the defaults and the accepted values but do not say what the bfd value
+changes for overlay sessions.
 
 ![Manager device list with all four edges green at Control 3/3, BFD 6/6 and TLOC 2/2](images/device-list-allow-service-no-change.jpg)
 
@@ -124,7 +124,7 @@ Then the path.
 
 ## Sources
 
-Cisco, read 17 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Network Configuration Guide, Release 26.x and Later, "TLOC" - the
  system IP, color and encapsulation definition, the tunnel interface carrying only DTLS,

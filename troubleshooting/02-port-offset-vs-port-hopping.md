@@ -12,8 +12,8 @@ with two different scopes, and reading one as the other sends you looking at the
 device.
 
 The difference in one line: the port offset is one number for the whole box, the hop is a
-step to the next port for a single TLOC. I had them backwards at first, and what sorted it
-out was arithmetic on the ports I could see rather than any command.
+step to the next port for a single TLOC. The port number in the output settles which one is
+in play, with no extra command.
 
 ## The two mechanisms side by side
 
@@ -71,7 +71,7 @@ offsets are spaced by one, hops are spaced by twenty.
 
 ## Telling them apart from the port number alone
 
-This is the part that fixed my own confusion, and it needs no extra command.
+The port number alone settles it, and it needs no extra command.
 
 An offset cannot produce a **first** port above 12365. The offset tops out at 19 and the
 base port is 12346, so the first port a device tries is always between 12346 and 12365. That
@@ -155,7 +155,7 @@ wrong one leaves the collision in place.
 
 ## Sources
 
-Cisco, read 16 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Onboarding Guide, Release 26.x and Later, "Port hopping" - the five
  base ports, the wait times, who hops and who does not, `no port-hop`, the external
