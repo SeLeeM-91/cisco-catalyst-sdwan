@@ -133,8 +133,8 @@ Cisco's own routing platforms.
 
 Viptela was founded in 2012 by engineers who came largely from Cisco, and came out of
 stealth in 2014 *(press and investor sources, for example Sequoia Capital's May 2017 post
-and Fortune's coverage of 1 May 2017 - not Cisco pages, so I am treating the exact dates
-as reported rather than confirmed)*.
+and Fortune's coverage of 1 May 2017 - not Cisco pages, so the exact dates are as reported
+there)*.
 
 ### The vEdge era
 
@@ -203,14 +203,14 @@ First)*:
 | vAnalytics | Cisco Catalyst SD-WAN Analytics |
 | vSmart/vManage/vBond collectively | Cisco Catalyst SD-WAN Control Components |
 
-Two practical notes I have already run into while reading:
+Two practical points:
 
 - The old names did not disappear from the product. The CLI, the API paths, certificate
  names and many alarm texts still use vManage, vSmart and vBond, even in current
- releases. That is not me guessing: Cisco's release notes say inconsistencies remain
+ releases. Cisco's release notes say inconsistencies remain
  during a phased rollout of the new names in the interface.
-- Job adverts and engineers still say vManage, vSmart and vBond. So I am learning both
- sets of names, and I use the old ones when the output on screen uses them.
+- Job adverts and engineers still say vManage, vSmart and vBond, so both sets of names
+ are worth knowing, and the old ones are what the output on screen uses.
 
 ## Sources
 

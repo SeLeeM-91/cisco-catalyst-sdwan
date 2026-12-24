@@ -3,14 +3,14 @@
 **Source for this note:** Cisco documentation only.
 
 
-## What I want to be able to answer after this
+## What this covers
 
 - What each of the four components does, and what it does not do.
 - How a new router gets into the fabric, in order, from power-on to passing traffic.
 - Which protocol and port carries the control plane, and which carries the user traffic.
 - Where to look first when a device will not join.
 
-## 1. Four planes instead of one
+## Four planes instead of one
 
 In a normal routed WAN every router holds its own routing and policy decisions, so the
 control plane is spread over every device. Cisco's own comparison says the legacy model
@@ -49,7 +49,7 @@ job from routing.
 Prescriptive Deployment Guide, "Define: About the Solution"; Solution Overview, "Network
 planes in Cisco Catalyst SD-WAN")*
 
-## 2. The four components
+## The four components
 
 ### SD-WAN Manager (was vManage)
 
@@ -99,7 +99,7 @@ they were given. This is where the real work happens.
 | WAN Edge | vEdge / cEdge | Data | Yes | It is the edge |
 
 
-## 3. Underlay, overlay, transport side, service side
+## Underlay, overlay, transport side, service side
 
 Four words that get mixed up:
 
@@ -115,10 +115,10 @@ Four words that get mixed up:
  service VPNs: the numbers other than 0 and 512, with 1 to 65525 excluding 512 as the
  current supported range. Note 7 has the history of that number.
 
-That VPN 0 / service VPN split is the thing I need to remember for troubleshooting:
-if a device cannot join the fabric, I am looking at VPN 0, not at a service VPN. If a
-user cannot reach a server at another site, I am looking at a service VPN, the OMP
-routes for that VPN, and the BFD sessions carrying it.
+That VPN 0 / service VPN split is the first fork in troubleshooting: if a device cannot
+join the fabric, the problem is in VPN 0, not in a service VPN. If a user cannot reach a
+server at another site, it is in a service VPN, the OMP routes for that VPN, and the BFD
+sessions carrying it.
 
 ![VPN 0 with Internet and MPLS, and two service VPNs with their LAN switches](../diagrams/02-transport-and-service.png)
 
@@ -127,7 +127,7 @@ routes for that VPN, and the BFD sessions carrying it.
 *(Cisco docs - Solution Overview, "Underlay and overlay networks" and "Transport side and
 service side")*
 
-## 4. The control connections
+## The control connections
 
 An edge router talks to the three controllers over encrypted control connections. On
 these connections it learns where the Controllers are, receives its configuration from
@@ -178,7 +178,7 @@ Two details that matter in the field:
 *(Cisco docs - Design Guide, "Control Connections" and "Firewall Port Considerations";
 Onboarding Guide, "Ports used by Cisco vEdge Devices")*
 
-## 5. What OMP actually carries
+## What OMP actually carries
 
 OMP runs over the control connection between an edge and a Controller. It carries four
 kinds of information:
@@ -208,7 +208,7 @@ the hub.
 *(Cisco docs - Solution Overview, "Overlay Management Protocol" and "Security";
 Terminology page for TLOC)*
 
-## 6. The onboarding flow, step by step
+## The onboarding flow, step by step
 
 This is the part I most wanted written down, because "it will not come up" is the most
 common first problem and the sequence tells me where to look.
@@ -283,11 +283,11 @@ routes, edges forward.**
 *(Cisco docs - Onboarding Guide, "Automated Bring-Up Sequence" and "Authentication
 between Cisco SD-WAN Validator and a WAN edge device"; Solution Overview, "Data plane")*
 
-## 7. What I can check on a device
+## What I can check on a device
 
-These are the commands I expect to use first.
+These are the commands to start with.
 
-| Command | What I want from it |
+| Command | What it gives you |
 | --- | --- |
 | `show sdwan control connections` | Which controllers are up, on which local color, with what uptime |
 | `show sdwan control connections detail` | Per-connection state, local and remote error codes, peer personality |
@@ -300,15 +300,12 @@ These are the commands I expect to use first.
 Two things I already know to look for in the output of
 `show sdwan control local-properties`: the **private port** and **public port** columns.
 If the site is behind NAT, the public port is the one BFD is really using, and it is the
-one remote sites must be able to reach. That is exactly the field I will need when a
-tunnel comes up one way and not the other.
-
-*(Cisco docs - IOS XE Catalyst SD-WAN Qualified Command Reference, "Troubleshooting
-Commands")*
+one remote sites must be able to reach. That is the field to look at when a tunnel comes
+up one way and not the other.
 
 ## Sources
 
-All from Cisco's official documentation, read 14 December 2026:
+All from Cisco's official documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Solution Overview - components, planes, underlay and overlay,
  transport and service side, OMP, security, deployment options](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/solution/cisco-catalyst-sd-wan-solution-overview/solution.html)
@@ -320,9 +317,3 @@ All from Cisco's official documentation, read 14 December 2026:
  firewall considerations](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html)
 - [Cisco IOS XE Catalyst SD-WAN Qualified Command Reference - troubleshooting commands](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.html)
 - [Catalyst SD-WAN Getting Started Guide - the four deployment phases](https://www.cisco.com/c/en/us/customer-success/cisco-catalyst-sd-wan/getting-started-guide/index.html)
-
-Where I plan to practice, when I get access:
-
-- [Cisco DevNet sandbox, Catalyst SD-WAN Release 20.12 (reservable, gives router access
- as well as Manager)](https://developer.cisco.com/sandbox/detail/sd-wan-20-12-sandbox)
-- [Cisco DevNet sandbox, SD-WAN Always-On (Manager access only)](https://developer.cisco.com/sandbox/detail/SD-WAN-Always-On)

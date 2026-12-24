@@ -142,7 +142,7 @@ is told.
   the topology, so that is where a missing or unactivated policy shows.
 - On a spoke, `show sdwan omp routes` for a prefix that lives behind another spoke. If the
   topology is working, that prefix is not there at all; if it is there, the policy is not
-  doing what I think it is.
+  doing what it says it should.
 - On a spoke, `show sdwan bfd sessions` for the peer count. In hub-and-spoke it should be
   the hub TLOCs and nothing else, and a branch that still has sessions to every other branch
   is still in full mesh whatever the policy says.
@@ -164,7 +164,7 @@ is told.
 
 ## Sources
 
-Cisco, read 20 December 2026:
+Cisco documentation, December 2026:
 
 - [Cisco Catalyst SD-WAN Getting Started Guide, "Define network topology, transport circuits,
  and controller hosting model" - the default full mesh, hub-and-spoke and partial mesh
