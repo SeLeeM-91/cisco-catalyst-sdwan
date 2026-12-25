@@ -19,7 +19,7 @@ Topics in the order they are written, ticked when the note exists.
 - [x] 10. System settings in a template: system IP, site ID, org name, ports
 - [x] 11. Transport and VPN interface templates: TLOC, color, allow-service
 - [x] 12. Service-side routing with OSPF
-- [ ] 13. Service-side routing with BGP
+- [x] 13. Service-side routing with BGP
 - [ ] 14. Device variables and attaching a device to templates
 - [ ] 15. Bootstrap files and Plug and Play onboarding
 - [ ] 16. CLI templates and CLI add-on templates, and where they stop
