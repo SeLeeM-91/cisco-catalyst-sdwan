@@ -35,8 +35,9 @@ so this table is the index of what is actually written.
 | 12 | Service-side routing with OSPF | OSPF between the edge and the LAN, the template's areas, interfaces and timers, which OSPF routes OMP takes automatically and which need `advertise ospf external`, and how the LAN gets remote prefixes back | [notes/12-service-side-routing-with-ospf.md](notes/12-service-side-routing-with-ospf.md) |
 | 13 | Service-side routing with BGP | BGP between the edge and the LAN routers, the three distances and why they decide whether a LAN route or an overlay route wins, the address family and neighbor fields, and the two lines that move a prefix in each direction | [notes/13-service-side-routing-with-bgp.md](notes/13-service-side-routing-with-bgp.md) |
 | 14 | Device variables and attaching a device to templates | What a variable is and where its key comes from, the variables file with its three fixed columns, the Attach Devices workflow with preview and rollback, changing values after a push, optional rows, and the same idea on an Associated Devices page | [notes/14-device-variables-and-attaching.md](notes/14-device-variables-and-attaching.md) |
+| 15 | Bootstrap files and Plug and Play onboarding | What a device has at power-on, the three onboarding paths, the PnP portal steps and the provisioning file, mode discovery and automatic IP address detection, the bootstrap file names and where they load from, generic bootstrap, and the file each mode change needs | [notes/15-bootstrap-and-plug-and-play.md](notes/15-bootstrap-and-plug-and-play.md) |
 
-Status: started 2026, 14 of 35 topics written.
+Status: started 2026, 15 of 35 topics written.
 
 ## Troubleshooting
 
