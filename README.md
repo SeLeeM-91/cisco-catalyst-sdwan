@@ -36,8 +36,9 @@ so this table is the index of what is actually written.
 | 13 | Service-side routing with BGP | BGP between the edge and the LAN routers, the three distances and why they decide whether a LAN route or an overlay route wins, the address family and neighbor fields, and the two lines that move a prefix in each direction | [notes/13-service-side-routing-with-bgp.md](notes/13-service-side-routing-with-bgp.md) |
 | 14 | Device variables and attaching a device to templates | What a variable is and where its key comes from, the variables file with its three fixed columns, the Attach Devices workflow with preview and rollback, changing values after a push, optional rows, and the same idea on an Associated Devices page | [notes/14-device-variables-and-attaching.md](notes/14-device-variables-and-attaching.md) |
 | 15 | Bootstrap files and Plug and Play onboarding | What a device has at power-on, the three onboarding paths, the PnP portal steps and the provisioning file, mode discovery and automatic IP address detection, the bootstrap file names and where they load from, generic bootstrap, and the file each mode change needs | [notes/15-bootstrap-and-plug-and-play.md](notes/15-bootstrap-and-plug-and-play.md) |
+| 16 | CLI templates and CLI add-on templates, and where they stop | The three containers CLI text can live in, device configuration against intent mode, variables in a CLI template, the CLI add-on feature template and the CLI add-on profile, and the restrictions that decide what each one can carry | [notes/16-cli-templates-and-add-ons.md](notes/16-cli-templates-and-add-ons.md) |
 
-Status: started 2026, 15 of 35 topics written.
+Status: started 2026, 16 of 35 topics written.
 
 ## Troubleshooting
 

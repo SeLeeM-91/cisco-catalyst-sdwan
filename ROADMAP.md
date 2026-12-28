@@ -22,7 +22,7 @@ Topics in the order they are written, ticked when the note exists.
 - [x] 13. Service-side routing with BGP
 - [x] 14. Device variables and attaching a device to templates
 - [x] 15. Bootstrap files and Plug and Play onboarding
-- [ ] 16. CLI templates and CLI add-on templates, and where they stop
+- [x] 16. CLI templates and CLI add-on templates, and where they stop
 
 ## Part 3 - Policy
 
