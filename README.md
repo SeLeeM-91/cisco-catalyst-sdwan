@@ -37,8 +37,9 @@ so this table is the index of what is actually written.
 | 14 | Device variables and attaching a device to templates | What a variable is and where its key comes from, the variables file with its three fixed columns, the Attach Devices workflow with preview and rollback, changing values after a push, optional rows, and the same idea on an Associated Devices page | [notes/14-device-variables-and-attaching.md](notes/14-device-variables-and-attaching.md) |
 | 15 | Bootstrap files and Plug and Play onboarding | What a device has at power-on, the three onboarding paths, the PnP portal steps and the provisioning file, mode discovery and automatic IP address detection, the bootstrap file names and where they load from, generic bootstrap, and the file each mode change needs | [notes/15-bootstrap-and-plug-and-play.md](notes/15-bootstrap-and-plug-and-play.md) |
 | 16 | CLI templates and CLI add-on templates, and where they stop | The three containers CLI text can live in, device configuration against intent mode, variables in a CLI template, the CLI add-on feature template and the CLI add-on profile, and the restrictions that decide what each one can carry | [notes/16-cli-templates-and-add-ons.md](notes/16-cli-templates-and-add-ons.md) |
+| 17 | Policy framework: centralized vs local, control vs data | The two axes and the four combinations, the three building blocks of a centralized policy, control policy in and out on the Controller, centralized data policy and VPN membership, and localized route policy, ACLs and QoS | [notes/17-policy-framework.md](notes/17-policy-framework.md) |
 
-Status: started 2026, 16 of 35 topics written.
+Status: started 2026, 17 of 35 topics written.
 
 ## Troubleshooting
 
