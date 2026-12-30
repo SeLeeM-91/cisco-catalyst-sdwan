@@ -27,7 +27,7 @@ Topics in the order they are written, ticked when the note exists.
 ## Part 3 - Policy
 
 - [x] 17. Policy framework: centralized vs local, control policy vs data policy
-- [ ] 18. Control policy: TLOC lists, topology, preferred path
+- [x] 18. Control policy: TLOC lists, topology, preferred path
 - [ ] 19. Data policy: matching traffic, steering, dropping
 - [ ] 20. Application-aware routing and SLA classes
 - [ ] 21. Direct Internet Access and security service insertion
