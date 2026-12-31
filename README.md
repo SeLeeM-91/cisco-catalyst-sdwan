@@ -39,8 +39,9 @@ so this table is the index of what is actually written.
 | 16 | CLI templates and CLI add-on templates, and where they stop | The three containers CLI text can live in, device configuration against intent mode, variables in a CLI template, the CLI add-on feature template and the CLI add-on profile, and the restrictions that decide what each one can carry | [notes/16-cli-templates-and-add-ons.md](notes/16-cli-templates-and-add-ons.md) |
 | 17 | Policy framework: centralized vs local, control vs data | The two axes and the four combinations, the three building blocks of a centralized policy, control policy in and out on the Controller, centralized data policy and VPN membership, and localized route policy, ACLs and QoS | [notes/17-policy-framework.md](notes/17-policy-framework.md) |
 | 18 | Control policy: TLOC lists, topology, preferred path | What a control policy may touch, the sequence and default-action rules, the match parameters on a route against on a TLOC, TLOC list preference as the preferred-path mechanism, the three wizard topologies, and a redirect through an intermediate site | [notes/18-control-policy.md](notes/18-control-policy.md) |
+| 19 | Data policy: matching traffic, steering, dropping | Where a data policy runs and how it is scoped by VPN list and direction, the match conditions, the action tree with drop, counters, marking, local and remote TLOC steering and service insertion, the wizard sequence types, the 64 filter limit, and the default drop rule | [notes/19-data-policy.md](notes/19-data-policy.md) |
 
-Status: started 2026, 18 of 35 topics written.
+Status: started 2026, 19 of 35 topics written.
 
 ## Troubleshooting
 
