@@ -28,7 +28,7 @@ Topics in the order they are written, ticked when the note exists.
 
 - [x] 17. Policy framework: centralized vs local, control policy vs data policy
 - [x] 18. Control policy: TLOC lists, topology, preferred path
-- [ ] 19. Data policy: matching traffic, steering, dropping
+- [x] 19. Data policy: matching traffic, steering, dropping
 - [ ] 20. Application-aware routing and SLA classes
 - [ ] 21. Direct Internet Access and security service insertion
 - [ ] 22. QoS and adaptive QoS with the scheduler
